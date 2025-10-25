@@ -1,0 +1,3566 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة عالم الكائنات الدقيقة التعليمية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --font-ar: 'Cairo', sans-serif;
+            --font-en: 'Roboto', sans-serif;
+            
+            --primary: #6366F1;
+            --primary-dark: #4F46E5;
+            --primary-light: #818CF8;
+            
+            --secondary: #10B981;
+            --secondary-dark: #059669;
+            --secondary-light: #34D399;
+            
+            --accent: #F59E0B;
+            --accent-dark: #D97706;
+            
+            --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-secondary: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            
+            --bg: #FFFFFF;
+            --bg-secondary: #F9FAFB;
+            --bg-card: #FFFFFF;
+            
+            --text: #111827;
+            --text-light: #6B7280;
+            
+            --border: #E5E7EB;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        body.dark-mode {
+            --bg: #0F172A;
+            --bg-secondary: #1E293B;
+            --bg-card: #1E293B;
+            --text: #F1F5F9;
+            --text-light: #CBD5E1;
+            --border: #334155;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+            --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-ar);
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            transition: all 0.3s ease;
+        }
+
+        .english-text {
+            font-family: var(--font-en);
+        }
+
+        /* Welcome Screen */
+        #welcome-screen {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+
+        .welcome-content {
+            text-align: center;
+            color: white;
+            animation: welcomeSlideUp 0.8s ease-out;
+        }
+
+        @keyframes welcomeSlideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .welcome-icon {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .lecture-en-big {
+            font-size: 3.5rem;
+            font-weight: 900;
+            font-family: var(--font-en);
+            color: white;
+            margin-bottom: 1rem;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .lecture-ar-big {
+            font-size: 3rem;
+            font-weight: 900;
+            font-family: var(--font-ar);
+            color: #FFD700;
+            text-shadow: 0 4px 20px rgba(255, 215, 0, 0.4);
+        }
+
+        .developer-credit {
+            font-size: 1.8rem;
+            font-weight: 700;
+            font-family: var(--font-en);
+            background: linear-gradient(135deg, #FFD700, #FFA500, #FF6B6B);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-top: 2rem;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.6)); }
+            to { filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.9)); }
+        }
+
+        .loading-bar {
+            width: 400px;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.2);
+            margin: 2rem auto 0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .loading-progress {
+            height: 100%;
+            background: linear-gradient(90deg, #FFD700, #FFA500, #FF6B6B, #FFD700);
+            background-size: 200% 100%;
+            animation: loadProgress 4s ease-in-out forwards, shimmer 1.5s ease-in-out infinite;
+        }
+
+        @keyframes loadProgress {
+            from { width: 0%; }
+            to { width: 100%; }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px) saturate(180%);
+            box-shadow: var(--shadow-lg);
+            z-index: 1000;
+            transition: transform 0.3s ease;
+            border-bottom: 1px solid var(--border);
+        }
+
+        body.dark-mode header {
+            background: rgba(30, 41, 59, 0.95);
+        }
+
+        header.hidden { 
+            transform: translateY(-100%); 
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo-section {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .site-title {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--primary);
+        }
+
+        .developer-name {
+            font-family: var(--font-en);
+            font-size: 1rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FF6B6B 0%, #4ECDC4 25%, #45B7D1 50%, #F7DC6F 75%, #BB8FCE 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientShift 3s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .main-nav {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .main-nav a {
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-light);
+            text-decoration: none;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .main-nav a:hover {
+            background: var(--gradient-primary);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .main-nav a.active {
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.2);
+        }
+
+        /* Pages */
+        .page {
+            display: none;
+            padding: 120px 1rem 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            min-height: 100vh;
+        }
+
+        .page.active-page {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .page h1 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Content Styles */
+        .concept-slide {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-lg);
+            transition: transform 0.3s ease;
+        }
+
+        .concept-slide:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .concept-slide h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary-light);
+            padding-bottom: 0.5rem;
+        }
+
+        .concept-slide h3 {
+            font-size: 1.5rem;
+            margin: 1.5rem 0 1rem;
+            color: var(--secondary);
+        }
+
+        .dual-text-row {
+            display: flex;
+            gap: 2rem;
+            margin: 1.5rem 0;
+        }
+
+        .english-side {
+            flex: 1;
+            padding: 1rem;
+            background: rgba(99, 102, 241, 0.1);
+            border-radius: 12px;
+            font-family: var(--font-en);
+            font-weight: 500;
+        }
+
+        .arabic-side {
+            flex: 1;
+            padding: 1rem;
+            background: rgba(16, 185, 129, 0.1);
+            border-radius: 12px;
+        }
+
+        .numbered-section {
+            counter-reset: section;
+        }
+
+        .numbered-item {
+            position: relative;
+            padding-left: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .numbered-item::before {
+            counter-increment: section;
+            content: counter(section);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 2.5rem;
+            height: 2.5rem;
+            background: var(--gradient-primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.2rem;
+        }
+
+        /* Flashcards */
+        .flashcard-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .flashcard {
+            width: 100%;
+            max-width: 600px;
+            height: 400px;
+            perspective: 1000px;
+            margin-bottom: 2rem;
+        }
+
+        .flashcard-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+
+        .flashcard.flipped .flashcard-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flashcard-front, .flashcard-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .flashcard-front {
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        .flashcard-back {
+            background: var(--gradient-secondary);
+            color: white;
+            transform: rotateY(180deg);
+        }
+
+        .flashcard h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .flashcard h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #FFD700;
+        }
+
+        .flashcard-counter {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .flashcard-controls {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .flashcard-controls button {
+            padding: 0.75rem 1.5rem;
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .flashcard-controls button:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Question Bank */
+        .question-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .question-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .question-card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--secondary);
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .option {
+            padding: 1rem;
+            background: var(--bg-secondary);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .option:hover {
+            background: rgba(99, 102, 241, 0.1);
+            border-color: var(--primary);
+        }
+
+        .option.correct {
+            background: rgba(16, 185, 129, 0.2);
+            border-color: var(--secondary);
+            font-weight: 700;
+        }
+
+        .option.wrong {
+            background: rgba(239, 68, 68, 0.2);
+            border-color: #EF4444;
+        }
+
+        .explanation {
+            padding: 1.5rem;
+            background: rgba(245, 158, 11, 0.1);
+            border-radius: 12px;
+            border-right: 4px solid var(--accent);
+        }
+
+        .explanation h4 {
+            color: var(--accent-dark);
+            margin-bottom: 1rem;
+        }
+
+        /* Exam Tricks */
+        .trick-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .trick-explanation {
+            margin: 1.5rem 0;
+            padding: 1.5rem;
+            background: rgba(99, 102, 241, 0.1);
+            border-radius: 12px;
+        }
+
+        .trick-explanation h4 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .keywords-master-box {
+            margin-top: 3rem;
+            padding: 2rem;
+            background: var(--bg-secondary);
+            border-radius: 16px;
+        }
+
+        .keywords-master-box h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--primary);
+        }
+
+        .keyword-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .keyword-item {
+            padding: 1.5rem;
+            background: var(--bg-card);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        .keyword-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .keyword-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .keyword-icon {
+            font-size: 1.5rem;
+        }
+
+        .keyword-header h4 {
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        /* Key Comparisons */
+        .comparison-container {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .comparison-table {
+            margin-top: 1.5rem;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .comparison-header {
+            display: flex;
+            background: var(--gradient-primary);
+            color: white;
+            padding: 1rem;
+        }
+
+        .comparison-title-en, .comparison-title-ar {
+            flex: 1;
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .comparison-vs {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.5rem;
+            padding: 0 1rem;
+        }
+
+        .comparison-row, .comparison-row-ar {
+            display: flex;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .comparison-cell-left, .comparison-cell-right {
+            flex: 1;
+            padding: 1rem;
+        }
+
+        .comparison-cell-left {
+            background: rgba(99, 102, 241, 0.1);
+            border-right: 1px solid var(--border);
+        }
+
+        .comparison-cell-right {
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .comparison-cell-left-ar, .comparison-cell-right-ar {
+            flex: 1;
+            padding: 1rem;
+        }
+
+        .comparison-cell-left-ar {
+            background: rgba(99, 102, 241, 0.05);
+            border-right: 1px solid var(--border);
+        }
+
+        .comparison-cell-right-ar {
+            background: rgba(16, 185, 129, 0.05);
+        }
+
+        /* Audio Dictionary */
+        .glossary-item {
+            padding: 1.5rem;
+            background: var(--bg-card);
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        .glossary-item:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .glossary-item h3 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .glossary-item h4 {
+            font-size: 1.2rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        .speak-btn {
+            padding: 0.5rem 1rem;
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .speak-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        /* Important Numbers */
+        .number-card {
+            padding: 2rem;
+            background: var(--bg-card);
+            border-radius: 16px;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow-lg);
+            transition: all 0.3s ease;
+        }
+
+        .number-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .number-card h3 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .number-card h4 {
+            font-size: 1.2rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        .number-highlight {
+            font-size: 4rem;
+            font-weight: 900;
+            text-align: center;
+            margin: 1.5rem 0;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #1E40AF, #2563EB, #10B981);
+            color: white;
+            padding: 4rem 2rem;
+            margin-top: 5rem;
+            border-top: 5px solid var(--accent);
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: moveBackground 20s linear infinite;
+        }
+
+        @keyframes moveBackground {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .footer-content {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+        }
+
+        .contact-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1.5rem 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .contact-item:hover {
+            transform: translateY(-5px) scale(1.05);
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .contact-icon {
+            font-size: 2.5rem;
+        }
+
+        .contact-text {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .contact-number {
+            font-size: 1.3rem;
+            font-weight: 900;
+            color: #FFD700;
+        }
+
+        .footer-dedication {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            margin: 3rem auto;
+            max-width: 900px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .dedication-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .footer-dedication h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: #FFD700;
+        }
+
+        .footer-dedication p {
+            font-size: 1.2rem;
+            line-height: 2;
+            font-weight: 600;
+        }
+
+        .footer-dedication strong {
+            color: #FFD700;
+            font-size: 1.1rem;
+        }
+
+        .footer-developer {
+            border-top: 2px solid rgba(255, 255, 255, 0.3);
+            padding-top: 2rem;
+            margin-top: 3rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .main-nav {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .main-nav a {
+                padding: 0.5rem 1rem;
+                font-size: 0.9rem;
+            }
+
+            .dual-text-row {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .lecture-en-big {
+                font-size: 2.5rem;
+            }
+
+            .lecture-ar-big {
+                font-size: 2rem;
+            }
+
+            .loading-bar {
+                width: 300px;
+            }
+
+            .contact-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .contact-item {
+                width: 100%;
+            }
+
+            .footer-dedication {
+                padding: 2rem 1rem;
+            }
+
+            .footer-dedication p {
+                font-size: 1rem;
+            }
+
+            .keyword-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .comparison-header {
+                flex-direction: column;
+            }
+
+            .comparison-vs {
+                padding: 0.5rem 0;
+            }
+
+            .comparison-row, .comparison-row-ar {
+                flex-direction: column;
+            }
+
+            .comparison-cell-left, .comparison-cell-right,
+            .comparison-cell-left-ar, .comparison-cell-right-ar {
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Welcome Screen -->
+    <div id="welcome-screen">
+        <div class="welcome-content">
+            <div class="welcome-icon">🦠</div>
+            <div class="lecture-title-main">
+                <p class="lecture-en-big">Microbial World</p>
+                <p class="lecture-ar-big">عالم الكائنات الدقيقة</p>
+            </div>
+            <p class="developer-credit">by Mohamed Salah</p>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="site-title">📚 منصة التمريض الذكية</div>
+                <div class="developer-name">by Mohamed Salah</div>
+            </div>
+            
+            <nav class="main-nav">
+                <a href="#" onclick="navigateToPage('page1', this)" class="active">📖 الشرح</a>
+                <a href="#" onclick="navigateToPage('page2', this)">🎴 فلاش كاردز</a>
+                <a href="#" onclick="navigateToPage('page3', this)">❓ بنك الأسئلة</a>
+                <a href="#" onclick="navigateToPage('page4', this)">💡 التريكات</a>
+                <a href="#" onclick="navigateToPage('page5', this)">📝 المراجعة</a>
+                <a href="#" onclick="navigateToPage('page6', this)">🔄 المقارنات</a>
+                <a href="#" onclick="navigateToPage('page7', this)">🔊 القاموس</a>
+                <a href="#" onclick="navigateToPage('page8', this)">🔢 الأرقام</a>
+            </nav>
+            
+            <button class="theme-toggle" onclick="toggleDarkMode()">🌙</button>
+        </div>
+    </header>
+
+    <!-- Page 1: Detailed Explanation -->
+    <div id="page1" class="page active-page">
+        <h1>📖 Detailed Explanation - الشرح المفصل</h1>
+        
+        <div class="concept-slide numbered-section">
+            <h2>Definitions (التعريفات)</h2>
+            
+            <div class="numbered-item">
+                <h3>Microbiology (علم الأحياء الدقيقة)</h3>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        - Microbiology is the scientific study of microorganisms.<br>
+                        - It involves studying organisms that are too small to be seen with the naked eye.<br>
+                        - Includes bacteria, viruses, fungi, and protozoa.
+                    </div>
+                    <div class="arabic-side">
+                        - علم الأحياء الدقيقة هو الدراسة العلمية للكائنات الدقيقة.<br>
+                        - يشمل دراسة الكائنات التي صغيرة جداً بحيث لا يمكن رؤيتها بالعين المجردة.<br>
+                        - يشمل البكتيريا، الفيروسات، الفطريات، والطفيليات الأولية.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h3>Microorganisms (الكائنات الدقيقة)</h3>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        - Microorganisms are those organisms that are too small to see with the naked eye.<br>
+                        - They require magnification to be observed.<br>
+                        - They exist everywhere on Earth and play crucial roles in ecosystems.
+                    </div>
+                    <div class="arabic-side">
+                        - الكائنات الدقيقة هي تلك الكائنات التي صغيرة جداً بحيث لا يمكن رؤيتها بالعين المجردة.<br>
+                        - تتطلب تكبيراً لمراقبتها.<br>
+                        - توجد في كل مكان على الأرض وتلعب أدواراً حاسمة في النظم البيئية.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="concept-slide numbered-section">
+            <h2>Member of Microbial World (أعضاء عالم الكائنات الدقيقة)</h2>
+            
+            <div class="numbered-item">
+                <h3>Bacteria (البكتيريا)</h3>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        - Single-celled prokaryotic organisms<br>
+                        - Found in almost every habitat on Earth<br>
+                        - Can be beneficial, neutral, or harmful to humans
+                    </div>
+                    <div class="arabic-side">
+                        - كائنات بدائية النواة أحادية الخلية<br>
+                        - توجد في كل موطن تقريباً على الأرض<br>
+                        - يمكن أن تكون مفيدة أو محايدة أو ضارة للبشر
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h3>Viruses (الفيروسات)</h3>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        - Acellular infectious agents<br>
+                        - Require host cells to replicate<br>
+                        - Cause many diseases in humans, animals, and plants
+                    </div>
+                    <div class="arabic-side">
+                        - عوامل معدية غير خلوية<br>
+                        - تتطلب خلايا مضيفة للتضاعف<br>
+                        - تسبب العديد من الأمراض في البشر والحيوانات والنباتات
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h3>Fungi (الفطريات)</h3>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        - Eukaryotic organisms<br>
+                        - Include yeasts, molds, and mushrooms<br>
+                        - Play important roles in decomposition and nutrient cycling
+                    </div>
+                    <div class="arabic-side">
+                        - كائنات حقيقية النواة<br>
+                        - تشمل الخمائر والعفن والفطر<br>
+                        - تلعب أدواراً مهمة في التحلل ودورة العناصر الغذائية
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h3>Protozoa (الطفيليات الأولية)</h3>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        - Single-celled eukaryotic organisms<br>
+                        - Often motile<br>
+                        - Some are parasitic and cause diseases
+                    </div>
+                    <div class="arabic-side">
+                        - كائنات حقيقية النواة أحادية الخلية<br>
+                        - غالباً ما تكون متحركة<br>
+                        - بعضها طفيلي ويسبب الأمراض
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="concept-slide numbered-section">
+            <h2>Types of Cells (أنواع الخلايا)</h2>
+            
+            <div class="numbered-item">
+                <h3>Prokaryotic Cells (الخلايا بدائية النواة)</h3>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        - Lack a true nucleus<br>
+                        - No membrane-bound organelles<br>
+                        - Smaller and simpler in structure<br>
+                        - Include bacteria and archaea
+                    </div>
+                    <div class="arabic-side">
+                        - تفتقر إلى نواة حقيقية<br>
+                        - لا تحتوي على أعضاء محاطة بغشاء<br>
+                        - أصغر حجماً وأبسط في البنية<br>
+                        - تشمل البكتيريا والعتائق
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h3>Eukaryotic Cells (الخلايا حقيقية النواة)</h3>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        - Have a true nucleus with nuclear membrane<br>
+                        - Contain membrane-bound organelles<br>
+                        - Larger and more complex<br>
+                        - Include protists, fungi, plants, and animals
+                    </div>
+                    <div class="arabic-side">
+                        - تمتلك نواة حقيقية بغشاء نووي<br>
+                        - تحتوي على أعضاء محاطة بغشاء<br>
+                        - أكبر حجماً وأكثر تعقيداً<br>
+                        - تشمل الأوليات والفطريات والنباتات والحيوانات
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="concept-slide numbered-section">
+            <h2>Difference between Prokaryotic and Eukaryotic Cells (الفرق بين الخلايا بدائية النواة وحقيقية النواة)</h2>
+            
+            <div class="numbered-item">
+                <h3>Nucleus (النواة)</h3>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        - Prokaryotes: No true nucleus, DNA is free in cytoplasm<br>
+                        - Eukaryotes: Have a true nucleus with nuclear membrane
+                    </div>
+                    <div class="arabic-side">
+                        - بدائيات النواة: لا توجد نواة حقيقية، الحمض النووي حر في السيتوبلازم<br>
+                        - حقيقيات النواة: تمتلك نواة حقيقية بغشاء نووي
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h3>Organelles (الأعضاء)</h3>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        - Prokaryotes: No membrane-bound organelles<br>
+                        - Eukaryotes: Have membrane-bound organelles (mitochondria, ER, Golgi, etc.)
+                    </div>
+                    <div class="arabic-side">
+                        - بدائيات النواة: لا توجد أعضاء محاطة بغشاء<br>
+                        - حقيقيات النواة: تمتلك أعضاء محاطة بغشاء (متقدرات، شبكة إندوبلازمية، جولجي، إلخ)
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h3>Size (الحجم)</h3>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        - Prokaryotes: Typically 0.2-2.0 µm in diameter<br>
+                        - Eukaryotes: Typically 10-100 µm in diameter
+                    </div>
+                    <div class="arabic-side">
+                        - بدائيات النواة: عادة 0.2-2.0 ميكرومتر في القطر<br>
+                        - حقيقيات النواة: عادة 10-100 ميكرومتر في القطر
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h3>Ribosomes (الرايبوسومات)</h3>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        - Prokaryotes: 70S ribosomes<br>
+                        - Eukaryotes: 80S ribosomes
+                    </div>
+                    <div class="arabic-side">
+                        - بدائيات النواة: رايبوسومات 70S<br>
+                        - حقيقيات النواة: رايبوسومات 80S
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h3>Cell Division (انقسام الخلية)</h3>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        - Prokaryotes: Binary fission<br>
+                        - Eukaryotes: Mitosis and meiosis
+                    </div>
+                    <div class="arabic-side">
+                        - بدائيات النواة: الانقسام الثنائي<br>
+                        - حقيقيات النواة: الانقسام المتساوي والاختزالي
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h3>Cell Wall (جدار الخلية)</h3>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        - Prokaryotes: Contain peptidoglycan<br>
+                        - Eukaryotes: Contain cellulose (plants) or chitin (fungi)
+                    </div>
+                    <div class="arabic-side">
+                        - بدائيات النواة: تحتوي على ببتيدوجليكان<br>
+                        - حقيقيات النواة: تحتوي على سليلوز (نباتات) أو كيتين (فطريات)
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="concept-slide numbered-section">
+            <h2>Classification of Bacteria (تصنيف البكتيريا)</h2>
+            
+            <div class="numbered-item">
+                <h3>Morphological Classification (التصنيف المورفولوجي)</h3>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        - Based on shape and arrangement<br>
+                        - Cocci (spherical)<br>
+                        - Bacilli (rod-shaped)<br>
+                        - Spirilla (spiral-shaped)
+                    </div>
+                    <div class="arabic-side">
+                        - يعتمد على الشكل والترتيب<br>
+                        - cocci (كروية)<br>
+                        - bacilli (عصوية)<br>
+                        - spirilla (حلزونية)
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h3>Gram Stain Classification (تصنيف صبغة جرام)</h3>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        - Based on cell wall composition<br>
+                        - Gram-positive: Retain crystal violet stain<br>
+                        - Gram-negative: Do not retain crystal violet stain
+                    </div>
+                    <div class="arabic-side">
+                        - يعتمد على تركيب جدار الخلية<br>
+                        - إيجابية الجرام: تحتفظ بصبغة كريستال فيوليت<br>
+                        - سلبية الجرام: لا تحتفظ بصبغة كريستال فيوليت
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h3>Nutritional Classification (التصنيف الغذائي)</h3>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        - Based on energy and carbon sources<br>
+                        - Autotrophs: Make their own food<br>
+                        - Heterotrophs: Obtain food from other organisms
+                    </div>
+                    <div class="arabic-side">
+                        - يعتمد على مصادر الطاقة والكربون<br>
+                        - ذاتية التغذية: تصنع غذاءها بنفسها<br>
+                        - غيرية التغذية: تحصل على الغذاء من كائنات أخرى
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h3>Genotypic Classification (التصنيف الجيني)</h3>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        - Based on genetic material<br>
+                        - DNA sequencing<br>
+                        - 16S rRNA analysis
+                    </div>
+                    <div class="arabic-side">
+                        - يعتمد على المادة الوراثية<br>
+                        - تسلسل الحمض النووي<br>
+                        - تحليل 16S rRNA
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h3>Pathogenic Classification (التصنيف المرضي)</h3>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        - Based on ability to cause disease<br>
+                        - Pathogenic bacteria: Cause disease<br>
+                        - Non-pathogenic bacteria: Do not cause disease<br>
+                        - Opportunistic pathogens: Cause disease only in immunocompromised hosts
+                    </div>
+                    <div class="arabic-side">
+                        - يعتمد على القدرة على إحداث المرض<br>
+                        - البكتيريا الممرضة: تسبب المرض<br>
+                        - البكتيريا غير الممرضة: لا تسبب المرض<br>
+                        - ممرضات الفرصة: تسبب المرض فقط في المضيفين الذين يعانون من ضعف المناعة
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 2: Flashcards -->
+    <div id="page2" class="page">
+        <h1>🎴 Flashcards - البطاقات التعليمية</h1>
+        
+        <div class="flashcard-section">
+            <div class="flashcard" id="flashcard" onclick="flipCard()">
+                <div class="flashcard-inner">
+                    <div class="flashcard-front">
+                        <h2 id="card-front-text">Microbiology</h2>
+                    </div>
+                    <div class="flashcard-back">
+                        <!-- يملأ ديناميكياً -->
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flashcard-counter">
+                <span id="current-card">1</span> / <span id="total-cards">30</span>
+            </div>
+            
+            <div class="flashcard-controls">
+                <button onclick="prevCard()">⏮️ Previous - السابق</button>
+                <button onclick="flipCard()">🔄 Flip - اقلب</button>
+                <button onclick="speakFlashcard()" class="speak-flashcard-btn">🔊 Pronounce - انطق</button>
+                <button onclick="nextCard()">Next - التالي ⏭️</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 3: Question Bank -->
+    <div id="page3" class="page">
+        <h1>❓ Question Bank - بنك الأسئلة</h1>
+        
+        <div class="question-card numbered-section">
+            <div class="numbered-item">
+                <h3>1. Microbiology is defined as the study of:</h3>
+                <h4>1. علم الأحياء الدقيقة يُعرّف بأنه دراسة:</h4>
+                
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, false)">a) Visible organisms - كائنات مرئية</div>
+                    <div class="option" onclick="checkAnswer(this, true)">b) Microorganisms too small to be seen with the naked eye - كائنات دقيقة صغيرة جداً بحيث لا يمكن رؤيتها بالعين المجردة</div>
+                    <div class="option" onclick="checkAnswer(this, false)">c) Viruses only - الفيروسات فقط</div>
+                    <div class="option" onclick="checkAnswer(this, false)">d) Plants and animals - النباتات والحيوانات</div>
+                </div>
+                
+                <div class="explanation" style="display:none;">
+                    <h4>✅ Correct Answer: b) Microorganisms too small to be seen with the naked eye</h4>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            - Microbiology specifically studies organisms that are too small to be seen with the naked eye.<br>
+                            - This includes bacteria, viruses, fungi, and protozoa.<br>
+                            - Visible organisms like plants and animals are studied in other branches of biology.
+                        </div>
+                        <div class="arabic-side">
+                            - علم الأحياء الدقيقة يدرس بشكل خاص الكائنات التي صغيرة جداً بحيث لا يمكن رؤيتها بالعين المجردة.<br>
+                            - يشمل ذلك البكتيريا والفيروسات والفطريات والطفيليات الأولية.<br>
+                            - الكائنات المرئية مثل النباتات والحيوانات تُدرس في فروع أخرى من علم الأحياء.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h3>2. The size of most prokaryotic cells is typically:</h3>
+                <h4>2. حجم معظم الخلايا بدائية النواة عادةً:</h4>
+                
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, true)">a) 0.2–2.0 µm in diameter - 0.2-2.0 ميكرومتر في القطر</div>
+                    <div class="option" onclick="checkAnswer(this, false)">b) 10–100 µm in diameter - 10-100 ميكرومتر في القطر</div>
+                    <div class="option" onclick="checkAnswer(this, false)">c) 1–5 mm in diameter - 1-5 مليمتر في القطر</div>
+                    <div class="option" onclick="checkAnswer(this, false)">d) 0.5–5 cm in diameter - 0.5-5 سنتيمتر في القطر</div>
+                </div>
+                
+                <div class="explanation" style="display:none;">
+                    <h4>✅ Correct Answer: a) 0.2–2.0 µm in diameter</h4>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            - Prokaryotic cells are much smaller than eukaryotic cells.<br>
+                            - Their typical size ranges from 0.2 to 2.0 micrometers in diameter.<br>
+                            - Eukaryotic cells are typically 10-100 µm in diameter.
+                        </div>
+                        <div class="arabic-side">
+                            - الخلايا بدائية النواة أصغر بكثير من الخلايا حقيقية النواة.<br>
+                            - حجمها النموذجي يتراوح من 0.2 إلى 2.0 ميكرومتر في القطر.<br>
+                            - الخلايا حقيقية النواة عادة ما يتراوح حجمها من 10-100 ميكرومتر في القطر.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h3>3. A true nucleus with nuclear membrane and nucleoli is present in:</h3>
+                <h4>3. النواة الحقيقية بغشاء نووي ونويات موجودة في:</h4>
+                
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, false)">a) Prokaryotes - بدائيات النواة</div>
+                    <div class="option" onclick="checkAnswer(this, true)">b) Eukaryotes - حقيقيات النواة</div>
+                    <div class="option" onclick="checkAnswer(this, false)">c) Viruses - الفيروسات</div>
+                    <div class="option" onclick="checkAnswer(this, false)">d) Bacteria only - البكتيريا فقط</div>
+                </div>
+                
+                <div class="explanation" style="display:none;">
+                    <h4>✅ Correct Answer: b) Eukaryotes</h4>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            - Eukaryotic cells have a true nucleus with a nuclear membrane and nucleoli.<br>
+                            - Prokaryotic cells lack a true nucleus; their DNA is free in the cytoplasm.<br>
+                            - Viruses are not cells and don't have a nucleus.
+                        </div>
+                        <div class="arabic-side">
+                            - الخلايا حقيقية النواة تمتلك نواة حقيقية بغشاء نووي ونويات.<br>
+                            - الخلايا بدائية النواة تفتقر إلى نواة حقيقية؛ حمضها النووي حر في السيتوبلازم.<br>
+                            - الفيروسات ليست خلايا ولا تمتلك نواة.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h3>4. Ribosomes of prokaryotes are generally of size:</h3>
+                <h4>4. رايبوسومات بدائيات النواة عادة ما يكون حجمها:</h4>
+                
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, true)">a) 70S</div>
+                    <div class="option" onclick="checkAnswer(this, false)">b) 80S</div>
+                    <div class="option" onclick="checkAnswer(this, false)">c) 60S</div>
+                    <div class="option" onclick="checkAnswer(this, false)">d) 50S</div>
+                </div>
+                
+                <div class="explanation" style="display:none;">
+                    <h4>✅ Correct Answer: a) 70S</h4>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            - Prokaryotic ribosomes are 70S in size.<br>
+                            - Eukaryotic ribosomes are 80S in size.<br>
+                            - The "S" stands for Svedberg units, which measure sedimentation rate.
+                        </div>
+                        <div class="arabic-side">
+                            - رايبوسومات بدائيات النواة حجمها 70S.<br>
+                            - رايبوسومات حقيقيات النواة حجمها 80S.<br>
+                            - "S" تعني وحدات سفيدبرج، التي تقيس معدل الترسيب.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h3>5. Cell division in prokaryotes occurs by:</h3>
+                <h4>5. انقسام الخلية في بدائيات النواة يحدث بواسطة:</h4>
+                
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, true)">a) Binary fission - الانقسام الثنائي</div>
+                    <div class="option" onclick="checkAnswer(this, false)">b) Mitosis - الانقسام المتساوي</div>
+                    <div class="option" onclick="checkAnswer(this, false)">c) Meiosis - الانقسام الاختزالي</div>
+                    <div class="option" onclick="checkAnswer(this, false)">d) Conjugation - الاقتران</div>
+                </div>
+                
+                <div class="explanation" style="display:none;">
+                    <h4>✅ Correct Answer: a) Binary fission</h4>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            - Prokaryotes divide by binary fission, a simple form of cell division.<br>
+                            - Mitosis and meiosis occur in eukaryotes.<br>
+                            - Conjugation is a method of genetic exchange, not cell division.
+                        </div>
+                        <div class="arabic-side">
+                            - بدائيات النواة تنقسم بالانقسام الثنائي، وهو شكل بسيط من انقسام الخلايا.<br>
+                            - الانقسام المتساوي والاختزالي يحدثان في حقيقيات النواة.<br>
+                            - الاقتران هو طريقة لتبادل المواد الوراثية، وليس انقسام خلايا.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h3>6. The bacterial cell wall typically contains:</h3>
+                <h4>6. جدار الخلية البكتيرية يحتوي عادةً على:</h4>
+                
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, false)">a) Sterols - ستيرولات</div>
+                    <div class="option" onclick="checkAnswer(this, true)">b) Peptidoglycan - ببتيدوجليكان</div>
+                    <div class="option" onclick="checkAnswer(this, false)">c) Cellulose - سليلوز</div>
+                    <div class="option" onclick="checkAnswer(this, false)">d) Chitin - كيتين</div>
+                </div>
+                
+                <div class="explanation" style="display:none;">
+                    <h4>✅ Correct Answer: b) Peptidoglycan</h4>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            - Bacterial cell walls contain peptidoglycan, a unique polymer.<br>
+                            - Sterols are found in eukaryotic cell membranes.<br>
+                            - Cellulose is found in plant cell walls.<br>
+                            - Chitin is found in fungal cell walls.
+                        </div>
+                        <div class="arabic-side">
+                            - جدران الخلايا البكتيرية تحتوي على ببتيدوجليكان، وهو بوليمر فريد.<br>
+                            - الستيرولات توجد في أغشية الخلايا حقيقية النواة.<br>
+                            - السليلوز يوجد في جدران خلايا النباتات.<br>
+                            - الكيتين يوجد في جدران خلايا الفطريات.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h3>7. Spore-forming bacteria include:</h3>
+                <h4>7. البكتيريا المكونة للأبواغ تشمل:</h4>
+                
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, false)">a) Neisseria gonorrhoeae and Pseudomonas - النيسرية البنلية والزائفة</div>
+                    <div class="option" onclick="checkAnswer(this, true)">b) Bacillus anthracis and Clostridium difficile - العصوية الجمرة الخبيثة والمطثية العسيرة</div>
+                    <div class="option" onclick="checkAnswer(this, false)">c) Lactobacillus and Corynebacterium - العصية اللبنية والعصيات الكورينية</div>
+                    <div class="option" onclick="checkAnswer(this, false)">d) Escherichia coli and Klebsiella pneumoniae - الإشريكية القولونية والكلبسيلا الرئوية</div>
+                </div>
+                
+                <div class="explanation" style="display:none;">
+                    <h4>✅ Correct Answer: b) Bacillus anthracis and Clostridium difficile</h4>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            - Bacillus and Clostridium are genera of spore-forming bacteria.<br>
+                            - Bacillus anthracis causes anthrax.<br>
+                            - Clostridium difficile causes antibiotic-associated diarrhea.
+                        </div>
+                        <div class="arabic-side">
+                            - Bacillus و Clostridium هي أجناس من البكتيريا المكونة للأبواغ.<br>
+                            - Bacillus anthracis تسبب الجمرة الخبيثة.<br>
+                            - Clostridium difficile تسبب الإسهال المرتبط بالمضادات الحيوية.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h3>8. Which classification of bacteria is based on shape?</h3>
+                <h4>8. أي تصنيف من البكتيريا يعتمد على الشكل؟</h4>
+                
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, true)">a) Morphological classification - التصنيف المورفولوجي</div>
+                    <div class="option" onclick="checkAnswer(this, false)">b) Nutritional classification - التصنيف الغذائي</div>
+                    <div class="option" onclick="checkAnswer(this, false)">c) Genotypic classification - التصنيف الجيني</div>
+                    <div class="option" onclick="checkAnswer(this, false)">d) Gram stain classification - تصنيف صبغة جرام</div>
+                </div>
+                
+                <div class="explanation" style="display:none;">
+                    <h4>✅ Correct Answer: a) Morphological classification</h4>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            - Morphological classification is based on the shape and arrangement of bacteria.<br>
+                            - Bacteria can be classified as cocci (spherical), bacilli (rod-shaped), or spirilla (spiral-shaped).
+                        </div>
+                        <div class="arabic-side">
+                            - التصنيف المورفولوجي يعتمد على شكل البكتيريا وترتيبها.<br>
+                            - يمكن تصنيف البكتيريا ك cocci (كروية)، bacilli (عصوية)، أو spirilla (حلزونية).
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h3>9. Gram-positive bacteria retain which stain after alcohol wash?</h3>
+                <h4>9. البكتيريا إيجابية الجرام تحتفظ بأي صبغة بعد غسل الكحول؟</h4>
+                
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, false)">a) Safranin (pink) - صفرانين (وردي)</div>
+                    <div class="option" onclick="checkAnswer(this, true)">b) Crystal violet (purple) - كريستال فيوليت (بنفسجي)</div>
+                    <div class="option" onclick="checkAnswer(this, false)">c) Methylene blue - ميثيلين بلو</div>
+                    <div class="option" onclick="checkAnswer(this, false)">d) None of the above - لا شيء مما سبق</div>
+                </div>
+                
+                <div class="explanation" style="display:none;">
+                    <h4>✅ Correct Answer: b) Crystal violet (purple)</h4>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            - Gram-positive bacteria retain the crystal violet stain during the Gram staining process.<br>
+                            - Their thick peptidoglycan layer retains the dye even after alcohol wash.<br>
+                            - Gram-negative bacteria lose the crystal violet and take up the safranin counterstain.
+                        </div>
+                        <div class="arabic-side">
+                            - البكتيريا إيجابية الجرام تحتفظ بصبغة كريستال فيوليت أثناء عملية صبغة جرام.<br>
+                            - طبقة الببتيدوجليكان السميكة لديها تحتفظ بالصبغة حتى بعد غسل الكحول.<br>
+                            - البكتيريا سلبية الجرام تفقد كريستال فيوليت وتأخذ صبغة صفرانين المضادة.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h3>10. Which bacteria cause disease only in immunocompromised hosts?</h3>
+                <h4>10. أي بكتيريا تسبب المرض فقط في المضيفين الذين يعانون من ضعف المناعة؟</h4>
+                
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, false)">a) Pathogenic bacteria - البكتيريا الممرضة</div>
+                    <div class="option" onclick="checkAnswer(this, true)">b) Opportunistic pathogens - ممرضات الفرصة</div>
+                    <div class="option" onclick="checkAnswer(this, false)">c) Non-pathogenic bacteria - البكتيريا غير الممرضة</div>
+                    <div class="option" onclick="checkAnswer(this, false)">d) Spore-forming bacteria - البكتيريا المكونة للأبواغ</div>
+                </div>
+                
+                <div class="explanation" style="display:none;">
+                    <h4>✅ Correct Answer: b) Opportunistic pathogens</h4>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            - Opportunistic pathogens cause disease only when the host's immune system is compromised.<br>
+                            - They are usually harmless to healthy individuals.<br>
+                            - Examples include Pseudomonas aeruginosa and Candida albicans.
+                        </div>
+                        <div class="arabic-side">
+                            - ممرضات الفرصة تسبب المرض فقط عندما يكون جهاز مناعة المضيف ضعيفاً.<br>
+                            - عادة ما تكون غير ضارة للأفراد الأصحاء.<br>
+                            - من الأمثلة الزائفة الزنجارية والمبيضة البيضاء.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h3>11. Which is NOT a membrane-bound organelle found in eukaryotes?</h3>
+                <h4>11. أي مما يلي ليس عضواً محاطاً بغشاء يوجد في حقيقيات النواة؟</h4>
+                
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, false)">a) Mitochondria - المتقدرات</div>
+                    <div class="option" onclick="checkAnswer(this, false)">b) Lysosomes - الجسيمات الحالة</div>
+                    <div class="option" onclick="checkAnswer(this, true)">c) Ribosomes - الرايبوسومات</div>
+                    <div class="option" onclick="checkAnswer(this, false)">d) Golgi complex - جهاز جولجي</div>
+                </div>
+                
+                <div class="explanation" style="display:none;">
+                    <h4>✅ Correct Answer: c) Ribosomes</h4>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            - Ribosomes are not membrane-bound organelles.<br>
+                            - They are composed of RNA and proteins and float freely in the cytoplasm or attach to the endoplasmic reticulum.<br>
+                            - Mitochondria, lysosomes, and the Golgi complex are all membrane-bound organelles.
+                        </div>
+                        <div class="arabic-side">
+                            - الرايبوسومات ليست أعضاء محاطة بغشاء.<br>
+                            - تتكون من RNA وبروتينات وتطفو بحرية في السيتوبلازم أو تلتزم بالشبكة الإندوبلازمية.<br>
+                            - المتقدرات والجسيمات الحالة وجهاز جولجي كلها أعضاء محاطة بغشاء.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h3>12. The genetic method used for bacterial identification that analyzes ribosomal RNA is:</h3>
+                <h4>12. الطريقة الوراثية المستخدمة لتحديد البكتيريا التي تحلل الرايبوسوم RNA هي:</h4>
+                
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, false)">a) Plasmid fingerprinting - البصمة البلازميدية</div>
+                    <div class="option" onclick="checkAnswer(this, true)">b) 16S rRNA analysis - تحليل 16S rRNA</div>
+                    <div class="option" onclick="checkAnswer(this, false)">c) RFLP - تعدد الأشكال طول قطعة التقييد</div>
+                    <div class="option" onclick="checkAnswer(this, false)">d) PCR - تفاعل البلمرة المتسلسل</div>
+                </div>
+                
+                <div class="explanation" style="display:none;">
+                    <h4>✅ Correct Answer: b) 16S rRNA analysis</h4>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            - 16S rRNA analysis is a genetic method used for bacterial identification.<br>
+                            - It analyzes the sequence of the 16S ribosomal RNA gene.<br>
+                            - This gene is present in all bacteria but has variable regions that differ between species.
+                        </div>
+                        <div class="arabic-side">
+                            - تحليل 16S rRNA هو طريقة وراثية تستخدم لتحديد البكتيريا.<br>
+                            - يحلل تسلسل جين 16S الرايبوسومي RNA.<br>
+                            - هذا الجين موجود في جميع البكتيريا ولكن لديه مناطق متغيرة تختلف بين الأنواع.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h3>13. Which method amplifies DNA for microbial identification?</h3>
+                <h4>13. أي طريقة تضخم الحمض النووي لتحديد الكائنات الدقيقة؟</h4>
+                
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, true)">a) PCR - تفاعل البلمرة المتسلسل</div>
+                    <div class="option" onclick="checkAnswer(this, false)">b) Gram stain - صبغة جرام</div>
+                    <div class="option" onclick="checkAnswer(this, false)">c) Capsule staining - صبغة المحفظة</div>
+                    <div class="option" onclick="checkAnswer(this, false)">d) Cytoplasmic streaming - التيار السيتوبلازمي</div>
+                </div>
+                
+                <div class="explanation" style="display:none;">
+                    <h4>✅ Correct Answer: a) PCR</h4>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            - PCR (Polymerase Chain Reaction) is a method used to amplify DNA.<br>
+                            - It creates millions of copies of a specific DNA sequence.<br>
+                            - This amplified DNA can then be used for microbial identification.
+                        </div>
+                        <div class="arabic-side">
+                            - PCR (تفاعل البلمرة المتسلسل) هو طريقة تستخدم لتضخيم الحمض النووي.<br>
+                            - ينشئ ملايين النسخ من تسلسل DNA محدد.<br>
+                            - يمكن استخدام هذا الحمض النووي المضخم بعد ذلك لتحديد الكائنات الدقيقة.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h3>14. Which group of bacteria does Corynebacterium belong to?</h3>
+                <h4>14. أي مجموعة من البكتيريا تنتمي إليها Corynebacterium؟</h4>
+                
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, true)">a) Gram-positive bacilli (aerobes) - عصيات إيجابية الجرام (هوائية)</div>
+                    <div class="option" onclick="checkAnswer(this, false)">b) Gram-negative bacilli - عصيات سلبية الجرام</div>
+                    <div class="option" onclick="checkAnswer(this, false)">c) Gram-negative cocci - كرات سلبية الجرام</div>
+                    <div class="option" onclick="checkAnswer(this, false)">d) Spore-forming anaerobes - مكونات الأبواغ اللاهوائية</div>
+                </div>
+                
+                <div class="explanation" style="display:none;">
+                    <h4>✅ Correct Answer: a) Gram-positive bacilli (aerobes)</h4>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            - Corynebacterium belongs to the group of Gram-positive bacilli.<br>
+                            - They are aerobic bacteria that require oxygen to grow.<br>
+                            - Corynebacterium diphtheriae causes diphtheria.
+                        </div>
+                        <div class="arabic-side">
+                            - Corynebacterium تنتمي إلى مجموعة العصيات إيجابية الجرام.<br>
+                            - هي بكتيريا هوائية تتطلب الأكسجين للنمو.<br>
+                            - Corynebacterium diphtheriae تسبب الخناق.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h3>15. In eukaryotic cells, sterols are present in the:</h3>
+                <h4>15. في الخلايا حقيقية النواة، الستيرولات موجودة في:</h4>
+                
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, false)">a) Cell wall - جدار الخلية</div>
+                    <div class="option" onclick="checkAnswer(this, true)">b) Plasma membrane - الغشاء البلازمي</div>
+                    <div class="option" onclick="checkAnswer(this, false)">c) Cytoplasm - السيتوبلازم</div>
+                    <div class="option" onclick="checkAnswer(this, false)">d) Ribosomes - الرايبوسومات</div>
+                </div>
+                
+                <div class="explanation" style="display:none;">
+                    <h4>✅ Correct Answer: b) Plasma membrane</h4>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            - In eukaryotic cells, sterols (such as cholesterol) are present in the plasma membrane.<br>
+                            - They help maintain membrane fluidity and stability.<br>
+                            - Prokaryotic cells generally lack sterols in their membranes.
+                        </div>
+                        <div class="arabic-side">
+                            - في الخلايا حقيقية النواة، الستيرولات (مثل الكوليسترول) موجودة في الغشاء البلازمي.<br>
+                            - تساعد في الحفاظ على مرونة واستقرار الغشاء.<br>
+                            - الخلايا بدائية النواة تفتقر بشكل عام إلى الستيرولات في أغشيتها.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 4: Exam Tricks -->
+    <div id="page4" class="page">
+        <h1>💡 Exam Tricks - تريكات الامتحان</h1>
+        
+        <div class="trick-card numbered-section">
+            <div class="numbered-item">
+                <h3>Q1 Analysis - تحليل السؤال الأول</h3>
+                <h4>Microbiology is defined as the study of:</h4>
+                
+                <div class="trick-explanation">
+                    <h4>🔍 How to solve?</h4>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            <strong>Keywords:</strong> "Microbiology", "defined as"<br>
+                            <strong>Why correct:</strong> Microbiology specifically studies microorganisms that are too small to be seen with the naked eye<br>
+                            <strong>Trick:</strong> Don't be confused by options that mention only specific types of microorganisms (like viruses only)
+                        </div>
+                        <div class="arabic-side">
+                            <strong>الكلمات المفتاحية:</strong> "علم الأحياء الدقيقة"، "يُعرّف بأنه"<br>
+                            <strong>لماهو صحيح:</strong> علم الأحياء الدقيقة يدرس بشكل خاص الكائنات الدقيقة التي صغيرة جداً بحيث لا يمكن رؤيتها بالعين المجردة<br>
+                            <strong>الخدعة:</strong> لا تكن مضللاً بالخيارات التي تذكر أنواع محددة فقط من الكائنات الدقيقة (مثل الفيروسات فقط)
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h3>Q2 Analysis - تحليل السؤال الثاني</h3>
+                <h4>The size of most prokaryotic cells is typically:</h4>
+                
+                <div class="trick-explanation">
+                    <h4>🔍 How to solve?</h4>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            <strong>Keywords:</strong> "prokaryotic cells", "size"<br>
+                            <strong>Why correct:</strong> Prokaryotic cells are much smaller than eukaryotic cells, typically 0.2-2.0 µm in diameter<br>
+                            <strong>Trick:</strong> Remember that prokaryotes are measured in micrometers (µm), not millimeters (mm) or centimeters (cm)
+                        </div>
+                        <div class="arabic-side">
+                            <strong>الكلمات المفتاحية:</strong> "الخلايا بدائية النواة"، "الحجم"<br>
+                            <strong>لما هو صحيح:</strong> الخلايا بدائية النواة أصغر بكثير من الخلايا حقيقية النواة، عادة 0.2-2.0 ميكرومتر في القطر<br>
+                            <strong>الخدعة:</strong> تذكر أن بدائيات النواة تقاس بالميكرومترات (µm)، وليس المليمترات (mm) أو السنتيمترات (cm)
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h3>Q3 Analysis - تحليل السؤال الثالث</h3>
+                <h4>A true nucleus with nuclear membrane and nucleoli is present in:</h4>
+                
+                <div class="trick-explanation">
+                    <h4>🔍 How to solve?</h4>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            <strong>Keywords:</strong> "true nucleus", "nuclear membrane", "nucleoli"<br>
+                            <strong>Why correct:</strong> Only eukaryotic cells have a true nucleus with a nuclear membrane and nucleoli<br>
+                            <strong>Trick:</strong> Don't confuse prokaryotes with eukaryotes - the presence of a true nucleus is the defining feature of eukaryotes
+                        </div>
+                        <div class="arabic-side">
+                            <strong>الكلمات المفتاحية:</strong> "نواة حقيقية"، "غشاء نووي"، "نويات"<br>
+                            <strong>لما هو صحيح:</strong> الخلايا حقيقية النواة فقط تمتلك نواة حقيقية بغشاء نووي ونويات<br>
+                            <strong>الخدعة:</strong> لا تخلط بين بدائيات النواة وحقيقيات النواة - وجود نواة حقيقية هو السمة المميزة لحقيقيات النواة
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h3>Q4 Analysis - تحليل السؤال الرابع</h3>
+                <h4>Ribosomes of prokaryotes are generally of size:</h4>
+                
+                <div class="trick-explanation">
+                    <h4>🔍 How to solve?</h4>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            <strong>Keywords:</strong> "Ribosomes", "prokaryotes", "size"<br>
+                            <strong>Why correct:</strong> Prokaryotic ribosomes are 70S in size, while eukaryotic ribosomes are 80S<br>
+                            <strong>Trick:</strong> Remember that prokaryotes have smaller ribosomes (70S) than eukaryotes (80S)
+                        </div>
+                        <div class="arabic-side">
+                            <strong>الكلمات المفتاحية:</strong> "الرايبوسومات"، "بدائيات النواة"، "الحجم"<br>
+                            <strong>لما هو صحيح:</strong> رايبوسومات بدائيات النواة حجمها 70S، بينما رايبوسومات حقيقيات النواة حجمها 80S<br>
+                            <strong>الخدعة:</strong> تذكر أن بدائيات النواة لديها رايبوسومات أصغر (70S) من حقيقيات النواة (80S)
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h3>Q5 Analysis - تحليل السؤال الخامس</h3>
+                <h4>Cell division in prokaryotes occurs by:</h4>
+                
+                <div class="trick-explanation">
+                    <h4>🔍 How to solve?</h4>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            <strong>Keywords:</strong> "Cell division", "prokaryotes"<br>
+                            <strong>Why correct:</strong> Prokaryotes divide by binary fission, a simple form of cell division<br>
+                            <strong>Trick:</strong> Don't confuse cell division with genetic exchange - conjugation is a method of genetic exchange, not cell division
+                        </div>
+                        <div class="arabic-side">
+                            <strong>الكلمات المفتاحية:</strong> "انقسام الخلية"، "بدائيات النواة"<br>
+                            <strong>لما هو صحيح:</strong> بدائيات النواة تنقسم بالانقسام الثنائي، وهو شكل بسيط من انقسام الخلايا<br>
+                            <strong>الخدعة:</strong> لا تخلط بين انقسام الخلايا وتبادل المواد الوراثية - الاقتران هو طريقة لتبادل المواد الوراثية، وليس انقسام خلايا
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="keywords-master-box">
+                <h2>🔑 Answer Keys - مفاتيح الحل</h2>
+                <p style="text-align:center; font-size:1.3rem; margin-bottom:2rem;">
+                    <strong>شفت الكلمة دي؟ = الإجابة كذا</strong>
+                </p>
+                
+                <div class="keyword-grid">
+                    <div class="keyword-item">
+                        <div class="keyword-header">
+                            <span class="keyword-icon">🔴</span>
+                            <h4>Microbiology / Microorganisms</h4>
+                        </div>
+                        <div class="dual-text-row">
+                            <div class="english-side">→ Answer = Study of organisms too small to be seen with naked eye</div>
+                            <div class="arabic-side">→ الإجابة = دراسة الكائنات الصغيرة جداً بحيث لا يمكن رؤيتها بالعين المجردة</div>
+                        </div>
+                    </div>
+                    
+                    <div class="keyword-item">
+                        <div class="keyword-header">
+                            <span class="keyword-icon">🔴</span>
+                            <h4>Prokaryotic cells / size</h4>
+                        </div>
+                        <div class="dual-text-row">
+                            <div class="english-side">→ Answer = 0.2-2.0 µm in diameter</div>
+                            <div class="arabic-side">→ الإجابة = 0.2-2.0 ميكرومتر في القطر</div>
+                        </div>
+                    </div>
+                    
+                    <div class="keyword-item">
+                        <div class="keyword-header">
+                            <span class="keyword-icon">🔴</span>
+                            <h4>True nucleus / nuclear membrane</h4>
+                        </div>
+                        <div class="dual-text-row">
+                            <div class="english-side">→ Answer = Eukaryotes</div>
+                            <div class="arabic-side">→ الإجابة = حقيقيات النواة</div>
+                        </div>
+                    </div>
+                    
+                    <div class="keyword-item">
+                        <div class="keyword-header">
+                            <span class="keyword-icon">🔴</span>
+                            <h4>Ribosomes / prokaryotes</h4>
+                        </div>
+                        <div class="dual-text-row">
+                            <div class="english-side">→ Answer = 70S</div>
+                            <div class="arabic-side">→ الإجابة = 70S</div>
+                        </div>
+                    </div>
+                    
+                    <div class="keyword-item">
+                        <div class="keyword-header">
+                            <span class="keyword-icon">🔴</span>
+                            <h4>Cell division / prokaryotes</h4>
+                        </div>
+                        <div class="dual-text-row">
+                            <div class="english-side">→ Answer = Binary fission</div>
+                            <div class="arabic-side">→ الإجابة = الانقسام الثنائي</div>
+                        </div>
+                    </div>
+                    
+                    <div class="keyword-item">
+                        <div class="keyword-header">
+                            <span class="keyword-icon">🔴</span>
+                            <h4>Bacterial cell wall</h4>
+                        </div>
+                        <div class="dual-text-row">
+                            <div class="english-side">→ Answer = Peptidoglycan</div>
+                            <div class="arabic-side">→ الإجابة = ببتيدوجليكان</div>
+                        </div>
+                    </div>
+                    
+                    <div class="keyword-item">
+                        <div class="keyword-header">
+                            <span class="keyword-icon">🔴</span>
+                            <h4>Spore-forming bacteria</h4>
+                        </div>
+                        <div class="dual-text-row">
+                            <div class="english-side">→ Answer = Bacillus and Clostridium</div>
+                            <div class="arabic-side">→ الإجابة = Bacillus و Clostridium</div>
+                        </div>
+                    </div>
+                    
+                    <div class="keyword-item">
+                        <div class="keyword-header">
+                            <span class="keyword-icon">🔴</span>
+                            <h4>Classification based on shape</h4>
+                        </div>
+                        <div class="dual-text-row">
+                            <div class="english-side">→ Answer = Morphological classification</div>
+                            <div class="arabic-side">→ الإجابة = التصنيف المورفولوجي</div>
+                        </div>
+                    </div>
+                    
+                    <div class="keyword-item">
+                        <div class="keyword-header">
+                            <span class="keyword-icon">🔴</span>
+                            <h4>Gram-positive bacteria / stain</h4>
+                        </div>
+                        <div class="dual-text-row">
+                            <div class="english-side">→ Answer = Crystal violet (purple)</div>
+                            <div class="arabic-side">→ الإجابة = كريستال فيوليت (بنفسجي)</div>
+                        </div>
+                    </div>
+                    
+                    <div class="keyword-item">
+                        <div class="keyword-header">
+                            <span class="keyword-icon">🔴</span>
+                            <h4>Immunocompromised hosts</h4>
+                        </div>
+                        <div class="dual-text-row">
+                            <div class="english-side">→ Answer = Opportunistic pathogens</div>
+                            <div class="arabic-side">→ الإجابة = ممرضات الفرصة</div>
+                        </div>
+                    </div>
+                    
+                    <div class="keyword-item">
+                        <div class="keyword-header">
+                            <span class="keyword-icon">🔴</span>
+                            <h4>NOT membrane-bound organelle</h4>
+                        </div>
+                        <div class="dual-text-row">
+                            <div class="english-side">→ Answer = Ribosomes</div>
+                            <div class="arabic-side">→ الإجابة = الرايبوسومات</div>
+                        </div>
+                    </div>
+                    
+                    <div class="keyword-item">
+                        <div class="keyword-header">
+                            <span class="keyword-icon">🔴</span>
+                            <h4>Analyzes ribosomal RNA</h4>
+                        </div>
+                        <div class="dual-text-row">
+                            <div class="english-side">→ Answer = 16S rRNA analysis</div>
+                            <div class="arabic-side">→ الإجابة = تحليل 16S rRNA</div>
+                        </div>
+                    </div>
+                    
+                    <div class="keyword-item">
+                        <div class="keyword-header">
+                            <span class="keyword-icon">🔴</span>
+                            <h4>Amplifies DNA</h4>
+                        </div>
+                        <div class="dual-text-row">
+                            <div class="english-side">→ Answer = PCR</div>
+                            <div class="arabic-side">→ الإجابة = PCR</div>
+                        </div>
+                    </div>
+                    
+                    <div class="keyword-item">
+                        <div class="keyword-header">
+                            <span class="keyword-icon">🔴</span>
+                            <h4>Corynebacterium</h4>
+                        </div>
+                        <div class="dual-text-row">
+                            <div class="english-side">→ Answer = Gram-positive bacilli (aerobes)</div>
+                            <div class="arabic-side">→ الإجابة = عصيات إيجابية الجرام (هوائية)</div>
+                        </div>
+                    </div>
+                    
+                    <div class="keyword-item">
+                        <div class="keyword-header">
+                            <span class="keyword-icon">🔴</span>
+                            <h4>Sterols in eukaryotic cells</h4>
+                        </div>
+                        <div class="dual-text-row">
+                            <div class="english-side">→ Answer = Plasma membrane</div>
+                            <div class="arabic-side">→ الإجابة = الغشاء البلازمي</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 5: Final Review -->
+    <div id="page5" class="page">
+        <h1>📝 Final Review - المراجعة النهائية</h1>
+        
+        <div class="concept-slide numbered-section">
+            <div class="numbered-item">
+                <h3>Microbiology Overview (نظرة عامة على علم الأحياء الدقيقة)</h3>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        - Microbiology is the scientific study of microorganisms<br>
+                        - Microorganisms are too small to be seen with the naked eye<br>
+                        - They include bacteria, viruses, fungi, and protozoa<br>
+                        - They exist everywhere on Earth and play crucial roles in ecosystems
+                    </div>
+                    <div class="arabic-side">
+                        - علم الأحياء الدقيقة هو الدراسة العلمية للكائنات الدقيقة<br>
+                        - الكائنات الدقيقة صغيرة جداً بحيث لا يمكن رؤيتها بالعين المجردة<br>
+                        - تشمل البكتيريا والفيروسات والفطريات والطفيليات الأولية<br>
+                        - توجد في كل مكان على الأرض وتلعب أدواراً حاسمة في النظم البيئية
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h3>Types of Cells (أنواع الخلايا)</h3>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        - Prokaryotic cells: No true nucleus, no membrane-bound organelles, smaller (0.2-2.0 µm), 70S ribosomes, divide by binary fission<br>
+                        - Eukaryotic cells: Have true nucleus with nuclear membrane, have membrane-bound organelles, larger (10-100 µm), 80S ribosomes, divide by mitosis and meiosis
+                    </div>
+                    <div class="arabic-side">
+                        - الخلايا بدائية النواة: لا نواة حقيقية، لا أعضاء محاطة بغشاء، أصغر (0.2-2.0 ميكرومتر)، رايبوسومات 70S، تنقسم بالانقسام الثنائي<br>
+                        - الخلايا حقيقية النواة: تمتلك نواة حقيقية بغشاء نووي، تمتلك أعضاء محاطة بغشاء، أكبر (10-100 ميكرومتر)، رايبوسومات 80S، تنقسم بالانقسام المتساوي والاختزالي
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h3>Bacterial Cell Wall (جدار الخلية البكتيرية)</h3>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        - Contains peptidoglycan, a unique polymer<br>
+                        - Gram-positive bacteria: Thick peptidoglycan layer, retain crystal violet stain<br>
+                        - Gram-negative bacteria: Thin peptidoglycan layer, do not retain crystal violet stain
+                    </div>
+                    <div class="arabic-side">
+                        - يحتوي على ببتيدوجليكان، وهو بوليمر فريد<br>
+                        - البكتيريا إيجابية الجرام: طبقة ببتيدوجليكان سميكة، تحتفظ بصبغة كريستال فيوليت<br>
+                        - البكتيريا سلبية الجرام: طبقة ببتيدوجليكان رقيقة، لا تحتفظ بصبغة كريستال فيوليت
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h3>Classification of Bacteria (تصنيف البكتيريا)</h3>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        - Morphological classification: Based on shape (cocci, bacilli, spirilla)<br>
+                        - Gram stain classification: Based on cell wall composition (Gram-positive, Gram-negative)<br>
+                        - Nutritional classification: Based on energy and carbon sources (autotrophs, heterotrophs)<br>
+                        - Genotypic classification: Based on genetic material (DNA sequencing, 16S rRNA analysis)<br>
+                        - Pathogenic classification: Based on ability to cause disease (pathogenic, non-pathogenic, opportunistic)
+                    </div>
+                    <div class="arabic-side">
+                        - التصنيف المورفولوجي: يعتمد على الشكل (كروية، عصوية، حلزونية)<br>
+                        - تصنيف صبغة جرام: يعتمد على تركيب جدار الخلية (إيجابية الجرام، سلبية الجرام)<br>
+                        - التصنيف الغذائي: يعتمد على مصادر الطاقة والكربون (ذاتية التغذية، غيرية التغذية)<br>
+                        - التصنيف الجيني: يعتمد على المادة الوراثية (تسلسل الحمض النووي، تحليل 16S rRNA)<br>
+                        - التصنيف المرضي: يعتمد على القدرة على إحداث المرض (ممرضة، غير ممرضة، ممرضة فرصة)
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h3>Spore-forming Bacteria (البكتيريا المكونة للأبواغ)</h3>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        - Bacillus and Clostridium are genera of spore-forming bacteria<br>
+                        - Spores allow bacteria to survive in harsh conditions<br>
+                        - Examples: Bacillus anthracis (causes anthrax), Clostridium difficile (causes antibiotic-associated diarrhea)
+                    </div>
+                    <div class="arabic-side">
+                        - Bacillus و Clostridium هي أجناس من البكتيريا المكونة للأبواغ<br>
+                        - الأبواغ تسمح للبكتيريا بالبقاء في الظروف القاسية<br>
+                        - أمثلة: Bacillus anthracis (تسبب الجمرة الخبيثة)، Clostridium difficile (تسبب الإسهال المرتبط بالمضادات الحيوية)
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h3>Genetic Methods for Bacterial Identification (الطرق الوراثية لتحديد البكتيريا)</h3>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        - 16S rRNA analysis: Analyzes the sequence of the 16S ribosomal RNA gene<br>
+                        - PCR: Amplifies DNA for microbial identification<br>
+                        - Plasmid fingerprinting: Analyzes plasmid DNA patterns<br>
+                        - RFLP: Analyzes DNA fragments created by restriction enzymes
+                    </div>
+                    <div class="arabic-side">
+                        - تحليل 16S rRNA: يحلل تسلسل جين 16S الرايبوسومي RNA<br>
+                        - PCR: يضخم الحمض النووي لتحديد الكائنات الدقيقة<br>
+                        - البصمة البلازميدية: تحلل أنماط الحمض النووي البلازميد<br>
+                        - RFLP: يحلل أجزاء الحمض النووي التي أنشأتها إنزيمات التقييد
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h3>Important Bacterial Groups (مجموعات بكتيرية مهمة)</h3>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        - Gram-positive bacilli (aerobes): Corynebacterium<br>
+                        - Gram-negative bacilli: Escherichia coli, Klebsiella pneumoniae<br>
+                        - Gram-negative cocci: Neisseria gonorrhoeae<br>
+                        - Spore-forming anaerobes: Clostridium difficile
+                    </div>
+                    <div class="arabic-side">
+                        - عصيات إيجابية الجرام (هوائية): Corynebacterium<br>
+                        - عصيات سلبية الجرام: الإشريكية القولونية، الكلبسيلا الرئوية<br>
+                        - كرات سلبية الجرام: النيسرية البنلية<br>
+                        - مكونات الأبواغ اللاهوائية: المطثية العسرة
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 6: Key Comparisons -->
+    <div id="page6" class="page">
+        <h1>🔄 Key Comparisons - أهم المقارنات</h1>
+        
+        <div class="comparison-container numbered-section">
+            <div class="numbered-item">
+                <h2>Comparison 1</h2>
+                <h3>Prokaryotic vs Eukaryotic Cells</h3>
+                
+                <div class="comparison-table">
+                    <div class="comparison-header">
+                        <div class="comparison-title-en">Prokaryotic Cells</div>
+                        <div class="comparison-vs">VS</div>
+                        <div class="comparison-title-ar">Eukaryotic Cells</div>
+                    </div>
+                    
+                    <div class="comparison-row">
+                        <div class="comparison-cell-left">
+                            <h4>Nucleus:</h4>
+                            <p>No true nucleus, DNA is free in cytoplasm</p>
+                        </div>
+                        <div class="comparison-cell-right">
+                            <h4>Nucleus:</h4>
+                            <p>Have a true nucleus with nuclear membrane</p>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-row-ar">
+                        <div class="comparison-cell-left-ar">
+                            <h4>النواة:</h4>
+                            <p>لا توجد نواة حقيقية، الحمض النووي حر في السيتوبلازم</p>
+                        </div>
+                        <div class="comparison-cell-right-ar">
+                            <h4>النواة:</h4>
+                            <p>تمتلك نواة حقيقية بغشاء نووي</p>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-row">
+                        <div class="comparison-cell-left">
+                            <h4>Organelles:</h4>
+                            <p>No membrane-bound organelles</p>
+                        </div>
+                        <div class="comparison-cell-right">
+                            <h4>Organelles:</h4>
+                            <p>Have membrane-bound organelles</p>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-row-ar">
+                        <div class="comparison-cell-left-ar">
+                            <h4>الأعضاء:</h4>
+                            <p>لا توجد أعضاء محاطة بغشاء</p>
+                        </div>
+                        <div class="comparison-cell-right-ar">
+                            <h4>الأعضاء:</h4>
+                            <p>تمتلك أعضاء محاطة بغشاء</p>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-row">
+                        <div class="comparison-cell-left">
+                            <h4>Size:</h4>
+                            <p>Typically 0.2-2.0 µm in diameter</p>
+                        </div>
+                        <div class="comparison-cell-right">
+                            <h4>Size:</h4>
+                            <p>Typically 10-100 µm in diameter</p>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-row-ar">
+                        <div class="comparison-cell-left-ar">
+                            <h4>الحجم:</h4>
+                            <p>عادة 0.2-2.0 ميكرومتر في القطر</p>
+                        </div>
+                        <div class="comparison-cell-right-ar">
+                            <h4>الحجم:</h4>
+                            <p>عادة 10-100 ميكرومتر في القطر</p>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-row">
+                        <div class="comparison-cell-left">
+                            <h4>Ribosomes:</h4>
+                            <p>70S ribosomes</p>
+                        </div>
+                        <div class="comparison-cell-right">
+                            <h4>Ribosomes:</h4>
+                            <p>80S ribosomes</p>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-row-ar">
+                        <div class="comparison-cell-left-ar">
+                            <h4>الرايبوسومات:</h4>
+                            <p>رايبوسومات 70S</p>
+                        </div>
+                        <div class="comparison-cell-right-ar">
+                            <h4>الرايبوسومات:</h4>
+                            <p>رايبوسومات 80S</p>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-row">
+                        <div class="comparison-cell-left">
+                            <h4>Cell Division:</h4>
+                            <p>Binary fission</p>
+                        </div>
+                        <div class="comparison-cell-right">
+                            <h4>Cell Division:</h4>
+                            <p>Mitosis and meiosis</p>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-row-ar">
+                        <div class="comparison-cell-left-ar">
+                            <h4>انقسام الخلية:</h4>
+                            <p>الانقسام الثنائي</p>
+                        </div>
+                        <div class="comparison-cell-right-ar">
+                            <h4>انقسام الخلية:</h4>
+                            <p>الانقسام المتساوي والاختزالي</p>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-row">
+                        <div class="comparison-cell-left">
+                            <h4>Cell Wall:</h4>
+                            <p>Contains peptidoglycan</p>
+                        </div>
+                        <div class="comparison-cell-right">
+                            <h4>Cell Wall:</h4>
+                            <p>Contains cellulose (plants) or chitin (fungi)</p>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-row-ar">
+                        <div class="comparison-cell-left-ar">
+                            <h4>جدار الخلية:</h4>
+                            <p>يحتوي على ببتيدوجليكان</p>
+                        </div>
+                        <div class="comparison-cell-right-ar">
+                            <h4>جدار الخلية:</h4>
+                            <p>يحتوي على سليلوز (نباتات) أو كيتين (فطريات)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h2>Comparison 2</h2>
+                <h3>Gram-Positive vs Gram-Negative Bacteria</h3>
+                
+                <div class="comparison-table">
+                    <div class="comparison-header">
+                        <div class="comparison-title-en">Gram-Positive Bacteria</div>
+                        <div class="comparison-vs">VS</div>
+                        <div class="comparison-title-ar">Gram-Negative Bacteria</div>
+                    </div>
+                    
+                    <div class="comparison-row">
+                        <div class="comparison-cell-left">
+                            <h4>Cell Wall:</h4>
+                            <p>Thick peptidoglycan layer</p>
+                        </div>
+                        <div class="comparison-cell-right">
+                            <h4>Cell Wall:</h4>
+                            <p>Thin peptidoglycan layer</p>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-row-ar">
+                        <div class="comparison-cell-left-ar">
+                            <h4>جدار الخلية:</h4>
+                            <p>طبقة ببتيدوجليكان سميكة</p>
+                        </div>
+                        <div class="comparison-cell-right-ar">
+                            <h4>جدار الخلية:</h4>
+                            <p>طبقة ببتيدوجليكان رقيقة</p>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-row">
+                        <div class="comparison-cell-left">
+                            <h4>Outer Membrane:</h4>
+                            <p>Absent</p>
+                        </div>
+                        <div class="comparison-cell-right">
+                            <h4>Outer Membrane:</h4>
+                            <p>Present</p>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-row-ar">
+                        <div class="comparison-cell-left-ar">
+                            <h4>الغشاء الخارجي:</h4>
+                            <p>غير موجود</p>
+                        </div>
+                        <div class="comparison-cell-right-ar">
+                            <h4>الغشاء الخارجي:</h4>
+                            <p>موجود</p>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-row">
+                        <div class="comparison-cell-left">
+                            <h4>Stain Retention:</h4>
+                            <p>Retain crystal violet stain</p>
+                        </div>
+                        <div class="comparison-cell-right">
+                            <h4>Stain Retention:</h4>
+                            <p>Do not retain crystal violet stain</p>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-row-ar">
+                        <div class="comparison-cell-left-ar">
+                            <h4>الاحتفاظ بالصبغة:</h4>
+                            <p>تحتفظ بصبغة كريستال فيوليت</p>
+                        </div>
+                        <div class="comparison-cell-right-ar">
+                            <h4>الاحتفاظ بالصبغة:</h4>
+                            <p>لا تحتفظ بصبغة كريستال فيوليت</p>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-row">
+                        <div class="comparison-cell-left">
+                            <h4>Appearance after Staining:</h4>
+                            <p>Purple</p>
+                        </div>
+                        <div class="comparison-cell-right">
+                            <h4>Appearance after Staining:</h4>
+                            <p>Pink</p>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-row-ar">
+                        <div class="comparison-cell-left-ar">
+                            <h4>المظهر بعد الصبغة:</h4>
+                            <p>بنفسجي</p>
+                        </div>
+                        <div class="comparison-cell-right-ar">
+                            <h4>المظهر بعد الصبغة:</h4>
+                            <p>وردي</p>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-row">
+                        <div class="comparison-cell-left">
+                            <h4>Examples:</h4>
+                            <p>Staphylococcus, Streptococcus, Bacillus</p>
+                        </div>
+                        <div class="comparison-cell-right">
+                            <h4>Examples:</h4>
+                            <p>Escherichia coli, Salmonella, Pseudomonas</p>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-row-ar">
+                        <div class="comparison-cell-left-ar">
+                            <h4>أمثلة:</h4>
+                            <p>العنقوديات، السبحيات، العصيات</p>
+                        </div>
+                        <div class="comparison-cell-right-ar">
+                            <h4>أمثلة:</h4>
+                            <p>الإشريكية القولونية، السالمونيلا، الزائفة</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h2>Comparison 3</h2>
+                <h3>Pathogenic vs Non-Pathogenic vs Opportunistic Bacteria</h3>
+                
+                <div class="comparison-table">
+                    <div class="comparison-header">
+                        <div class="comparison-title-en">Pathogenic Bacteria</div>
+                        <div class="comparison-vs">VS</div>
+                        <div class="comparison-title-ar">Non-Pathogenic Bacteria</div>
+                    </div>
+                    
+                    <div class="comparison-row">
+                        <div class="comparison-cell-left">
+                            <h4>Definition:</h4>
+                            <p>Cause disease in healthy individuals</p>
+                        </div>
+                        <div class="comparison-cell-right">
+                            <h4>Definition:</h4>
+                            <p>Do not cause disease</p>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-row-ar">
+                        <div class="comparison-cell-left-ar">
+                            <h4>التعريف:</h4>
+                            <p>تسبب المرض في الأفراد الأصحاء</p>
+                        </div>
+                        <div class="comparison-cell-right-ar">
+                            <h4>التعريف:</h4>
+                            <p>لا تسبب المرض</p>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-row">
+                        <div class="comparison-cell-left">
+                            <h4>Virulence:</h4>
+                            <p>High virulence factors</p>
+                        </div>
+                        <div class="comparison-cell-right">
+                            <h4>Virulence:</h4>
+                            <p>No virulence factors</p>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-row-ar">
+                        <div class="comparison-cell-left-ar">
+                            <h4>الخباثة:</h4>
+                            <p>عوامل خباثة عالية</p>
+                        </div>
+                        <div class="comparison-cell-right-ar">
+                            <h4>الخباثة:</h4>
+                            <p>لا توجد عوامل خباثة</p>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-row">
+                        <div class="comparison-cell-left">
+                            <h4>Examples:</h4>
+                            <p>Mycobacterium tuberculosis, Streptococcus pyogenes</p>
+                        </div>
+                        <div class="comparison-cell-right">
+                            <h4>Examples:</h4>
+                            <p>Lactobacillus (in yogurt), most gut bacteria</p>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-row-ar">
+                        <div class="comparison-cell-left-ar">
+                            <h4>أمثلة:</h4>
+                            <p>المتفطرة السلية، السبحية المقيحة</p>
+                        </div>
+                        <div class="comparison-cell-right-ar">
+                            <h4>أمثلة:</h4>
+                            <p>العصية اللبنية (في الزبادي)، معظم بكتيريا الأمعاء</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="comparison-table" style="margin-top: 2rem;">
+                    <div class="comparison-header">
+                        <div class="comparison-title-en">Opportunistic Bacteria</div>
+                        <div class="comparison-vs">VS</div>
+                        <div class="comparison-title-ar">الفرق</div>
+                    </div>
+                    
+                    <div class="comparison-row">
+                        <div class="comparison-cell-left">
+                            <h4>Definition:</h4>
+                            <p>Cause disease only in immunocompromised hosts</p>
+                        </div>
+                        <div class="comparison-cell-right">
+                            <h4>Key Difference:</h4>
+                            <p>Host immunity status determines pathogenicity</p>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-row-ar">
+                        <div class="comparison-cell-left-ar">
+                            <h4>التعريف:</h4>
+                            <p>تسبب المرض فقط في المضيفين الذين يعانون من ضعف المناعة</p>
+                        </div>
+                        <div class="comparison-cell-right-ar">
+                            <h4>الفرق الرئيسي:</h4>
+                            <p>حالة مناعة المضيف تحدد المرضية</p>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-row">
+                        <div class="comparison-cell-left">
+                            <h4>Virulence:</h4>
+                            <p>Low to moderate virulence factors</p>
+                        </div>
+                        <div class="comparison-cell-right">
+                            <h4>Key Difference:</h4>
+                            <p>Usually harmless to healthy individuals</p>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-row-ar">
+                        <div class="comparison-cell-left-ar">
+                            <h4>الخباثة:</h4>
+                            <p>عوامل خباثة منخفضة إلى متوسطة</p>
+                        </div>
+                        <div class="comparison-cell-right-ar">
+                            <h4>الفرق الرئيسي:</h4>
+                            <p>عادة غير ضارة للأفراد الأصحاء</p>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-row">
+                        <div class="comparison-cell-left">
+                            <h4>Examples:</h4>
+                            <p>Pseudomonas aeruginosa, Candida albicans</p>
+                        </div>
+                        <div class="comparison-cell-right">
+                            <h4>Key Difference:</h4>
+                            <p>Take advantage of weakened immune system</p>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-row-ar">
+                        <div class="comparison-cell-left-ar">
+                            <h4>أمثلة:</h4>
+                            <p>الزائفة الزنجارية، المبيضة البيضاء</p>
+                        </div>
+                        <div class="comparison-cell-right-ar">
+                            <h4>الفرق الرئيسي:</h4>
+                            <p>تستغل ضعف جهاز المناعة</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 7: Audio Dictionary -->
+    <div id="page7" class="page">
+        <h1>🔊 Audio Dictionary - القاموس الصوتي</h1>
+        
+        <div class="numbered-section">
+            <div class="numbered-item">
+                <div class="glossary-item">
+                    <h3>Microbiology</h3>
+                    <h4>علم الأحياء الدقيقة</h4>
+                    <button class="speak-btn" onclick="speakText('Microbiology')">🔊 Pronounce</button>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            The scientific study of microorganisms
+                        </div>
+                        <div class="arabic-side">
+                            الدراسة العلمية للكائنات الدقيقة
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <div class="glossary-item">
+                    <h3>Microorganisms</h3>
+                    <h4>الكائنات الدقيقة</h4>
+                    <button class="speak-btn" onclick="speakText('Microorganisms')">🔊 Pronounce</button>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            Organisms that are too small to be seen with the naked eye
+                        </div>
+                        <div class="arabic-side">
+                            كائنات صغيرة جداً بحيث لا يمكن رؤيتها بالعين المجردة
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <div class="glossary-item">
+                    <h3>Prokaryotic</h3>
+                    <h4>بدائي النواة</h4>
+                    <button class="speak-btn" onclick="speakText('Prokaryotic')">🔊 Pronounce</button>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            Cells without a true nucleus or membrane-bound organelles
+                        </div>
+                        <div class="arabic-side">
+                            خلايا بدون نواة حقيقية أو أعضاء محاطة بغشاء
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <div class="glossary-item">
+                    <h3>Eukaryotic</h3>
+                    <h4>حقيقي النواة</h4>
+                    <button class="speak-btn" onclick="speakText('Eukaryotic')">🔊 Pronounce</button>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            Cells with a true nucleus and membrane-bound organelles
+                        </div>
+                        <div class="arabic-side">
+                            خلايا ذات نواة حقيقية وأعضاء محاطة بغشاء
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <div class="glossary-item">
+                    <h3>Bacteria</h3>
+                    <h4>البكتيريا</h4>
+                    <button class="speak-btn" onclick="speakText('Bacteria')">🔊 Pronounce</button>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            Single-celled prokaryotic microorganisms
+                        </div>
+                        <div class="arabic-side">
+                            كائنات دقيقة بدائية النواة أحادية الخلية
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <div class="glossary-item">
+                    <h3>Viruses</h3>
+                    <h4>الفيروسات</h4>
+                    <button class="speak-btn" onclick="speakText('Viruses')">🔊 Pronounce</button>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            Acellular infectious agents that require host cells to replicate
+                        </div>
+                        <div class="arabic-side">
+                            عوامل معدية غير خلوية تتطلب خلايا مضيفة للتضاعف
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <div class="glossary-item">
+                    <h3>Fungi</h3>
+                    <h4>الفطريات</h4>
+                    <button class="speak-btn" onclick="speakText('Fungi')">🔊 Pronounce</button>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            Eukaryotic organisms that include yeasts, molds, and mushrooms
+                        </div>
+                        <div class="arabic-side">
+                            كائنات حقيقية النواة تشمل الخمائر والعفن والفطر
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <div class="glossary-item">
+                    <h3>Protozoa</h3>
+                    <h4>الطفيليات الأولية</h4>
+                    <button class="speak-btn" onclick="speakText('Protozoa')">🔊 Pronounce</button>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            Single-celled eukaryotic organisms, often motile
+                        </div>
+                        <div class="arabic-side">
+                            كائنات حقيقية النواة أحادية الخلية، غالباً ما تكون متحركة
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <div class="glossary-item">
+                    <h3>Peptidoglycan</h3>
+                    <h4>الببتيدوجليكان</h4>
+                    <button class="speak-btn" onclick="speakText('Peptidoglycan')">🔊 Pronounce</button>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            A polymer consisting of sugars and amino acids that forms a mesh-like layer outside the plasma membrane of bacteria
+                        </div>
+                        <div class="arabic-side">
+                            بوليمر يتكون من السكريات والأحماض الأمينية يشكل طبقة شبكية خارج الغشاء البلازمي للبكتيريا
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <div class="glossary-item">
+                    <h3>Ribosomes</h3>
+                    <h4>الرايبوسومات</h4>
+                    <button class="speak-btn" onclick="speakText('Ribosomes')">🔊 Pronounce</button>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            Molecular machines that synthesize proteins
+                        </div>
+                        <div class="arabic-side">
+                            آلات جزيئية تصنع البروتينات
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <div class="glossary-item">
+                    <h3>Binary fission</h3>
+                    <h4>الانقسام الثنائي</h4>
+                    <button class="speak-btn" onclick="speakText('Binary fission')">🔊 Pronounce</button>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            A type of asexual reproduction in prokaryotes where a cell divides into two identical daughter cells
+                        </div>
+                        <div class="arabic-side">
+                            نوع من التكاثر اللاجنسي في بدائيات النواة حيث تنقسم الخلية إلى خليتين ابنتين متطابقتين
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <div class="glossary-item">
+                    <h3>Gram stain</h3>
+                    <h4>صبغة جرام</h4>
+                    <button class="speak-btn" onclick="speakText('Gram stain')">🔊 Pronounce</button>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            A method of differentiating bacterial species into two groups (Gram-positive and Gram-negative)
+                        </div>
+                        <div class="arabic-side">
+                            طريقة لتمييز أنواع البكتيريا إلى مجموعتين (إيجابية الجرام وسلبية الجرام)
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <div class="glossary-item">
+                    <h3>Spore-forming</h3>
+                    <h4>مكون للأبواغ</h4>
+                    <button class="speak-btn" onclick="speakText('Spore-forming')">🔊 Pronounce</button>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            Bacteria that can form dormant, tough, and non-reproductive structures called spores
+                        </div>
+                        <div class="arabic-side">
+                            بكتيريا يمكنها تكوين هياكل ساكنة وقوية وغير تناسلية تسمى الأبواغ
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <div class="glossary-item">
+                    <h3>PCR</h3>
+                    <h4>تفاعل البلمرة المتسلسل</h4>
+                    <button class="speak-btn" onclick="speakText('PCR')">🔊 Pronounce</button>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            Polymerase Chain Reaction - a method used to amplify DNA sequences
+                        </div>
+                        <div class="arabic-side">
+                            تفاعل البلمرة المتسلسل - طريقة تستخدم لتضخيم تسلسلات الحمض النووي
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <div class="glossary-item">
+                    <h3>16S rRNA</h3>
+                    <h4>16S الرايبوسومي RNA</h4>
+                    <button class="speak-btn" onclick="speakText('16S rRNA')">🔊 Pronounce</button>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            The 16S ribosomal RNA gene, used in bacterial identification and phylogeny
+                        </div>
+                        <div class="arabic-side">
+                            جين 16S الرايبوسومي RNA، يستخدم في تحديد البكتيريا وعلم النشوء والتطور
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <div class="glossary-item">
+                    <h3>Sterols</h3>
+                    <h4>الستيرولات</h4>
+                    <button class="speak-btn" onclick="speakText('Sterols')">🔊 Pronounce</button>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            A type of lipid molecule present in the plasma membrane of eukaryotic cells
+                        </div>
+                        <div class="arabic-side">
+                            نوع من جزيئات الدهون موجود في الغشاء البلازمي للخلايا حقيقية النواة
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <div class="glossary-item">
+                    <h3>Cocci</h3>
+                    <h4>الكروية</h4>
+                    <button class="speak-btn" onclick="speakText('Cocci')">🔊 Pronounce</button>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            Spherical-shaped bacteria
+                        </div>
+                        <div class="arabic-side">
+                            بكتيريا كروية الشكل
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <div class="glossary-item">
+                    <h3>Bacilli</h3>
+                    <h4>العصوية</h4>
+                    <button class="speak-btn" onclick="speakText('Bacilli')">🔊 Pronounce</button>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            Rod-shaped bacteria
+                        </div>
+                        <div class="arabic-side">
+                            بكتيريا عصوية الشكل
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <div class="glossary-item">
+                    <h3>Spirilla</h3>
+                    <h4>الحلزونية</h4>
+                    <button class="speak-btn" onclick="speakText('Spirilla')">🔊 Pronounce</button>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            Spiral-shaped bacteria
+                        </div>
+                        <div class="arabic-side">
+                            بكتيريا حلزونية الشكل
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <div class="glossary-item">
+                    <h3>Opportunistic pathogens</h3>
+                    <h4>ممرضات الفرصة</h4>
+                    <button class="speak-btn" onclick="speakText('Opportunistic pathogens')">🔊 Pronounce</button>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            Microorganisms that cause disease only when the host's immune system is compromised
+                        </div>
+                        <div class="arabic-side">
+                            كائنات دقيقة تسبب المرض فقط عندما يكون جهاز مناعة المضيف ضعيفاً
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <div class="glossary-item">
+                    <h3>Corynebacterium</h3>
+                    <h4>العصيات الكورينية</h4>
+                    <button class="speak-btn" onclick="speakText('Corynebacterium')">🔊 Pronounce</button>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            A genus of Gram-positive bacilli (aerobes)
+                        </div>
+                        <div class="arabic-side">
+                            جنس من العصيات إيجابية الجرام (هوائية)
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 8: Important Numbers -->
+    <div id="page8" class="page">
+        <h1>🔢 Important Numbers - الأرقام المهمة</h1>
+        
+        <div class="numbered-section">
+            <div class="numbered-item">
+                <div class="number-card">
+                    <h3>Size of Prokaryotic Cells</h3>
+                    <h4>حجم الخلايا بدائية النواة</h4>
+                    <div class="number-highlight">0.2-2.0 µm</div>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            Most prokaryotic cells are typically 0.2-2.0 µm in diameter
+                        </div>
+                        <div class="arabic-side">
+                            معظم الخلايا بدائية النواة عادة ما يتراوح حجمها من 0.2-2.0 ميكرومتر في القطر
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <div class="number-card">
+                    <h3>Size of Eukaryotic Cells</h3>
+                    <h4>حجم الخلايا حقيقية النواة</h4>
+                    <div class="number-highlight">10-100 µm</div>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            Most eukaryotic cells are typically 10-100 µm in diameter
+                        </div>
+                        <div class="arabic-side">
+                            معظم الخلايا حقيقية النواة عادة ما يتراوح حجمها من 10-100 ميكرومتر في القطر
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <div class="number-card">
+                    <h3>Prokaryotic Ribosomes</h3>
+                    <h4>رايبوسومات بدائيات النواة</h4>
+                    <div class="number-highlight">70S</div>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            Ribosomes of prokaryotes are generally of size 70S
+                        </div>
+                        <div class="arabic-side">
+                            رايبوسومات بدائيات النواة عادة ما يكون حجمها 70S
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <div class="number-card">
+                    <h3>Eukaryotic Ribosomes</h3>
+                    <h4>رايبوسومات حقيقيات النواة</h4>
+                    <div class="number-highlight">80S</div>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            Ribosomes of eukaryotes are generally of size 80S
+                        </div>
+                        <div class="arabic-side">
+                            رايبوسومات حقيقيات النواة عادة ما يكون حجمها 80S
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <div class="number-card">
+                    <h3>Number of Questions in MCQ Bank</h3>
+                    <h4>عدد الأسئلة في بنك الاختيار من متعدد</h4>
+                    <div class="number-highlight">15</div>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            The MCQ bank contains 15 questions on the microbial world
+                        </div>
+                        <div class="arabic-side">
+                            بنك الاختيار من متعدد يحتوي على 15 سؤال حول عالم الكائنات الدقيقة
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <div class="number-card">
+                    <h3>Number of Pages in Educational Platform</h3>
+                    <h4>عدد الصفحات في المنصة التعليمية</h4>
+                    <div class="number-highlight">8</div>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            The educational platform contains 8 pages: Detailed Explanation, Flashcards, Question Bank, Exam Tricks, Final Review, Key Comparisons, Audio Dictionary, and Important Numbers
+                        </div>
+                        <div class="arabic-side">
+                            المنصة التعليمية تحتوي على 8 صفحات: الشرح المفصل، البطاقات التعليمية، بنك الأسئلة، تريكات الامتحان، المراجعة النهائية، المقارنات الهامة، القاموس الصوتي، والأرقام المهمة
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <div class="number-card">
+                    <h3>Number of Flashcards</h3>
+                    <h4>عدد البطاقات التعليمية</h4>
+                    <div class="number-highlight">30</div>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            The flashcard section contains 30 cards for learning key terms
+                        </div>
+                        <div class="arabic-side">
+                            قسم البطاقات التعليمية يحتوي على 30 بطاقة لتعلم المصطلحات الرئيسية
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <div class="number-card">
+                    <h3>Number of Terms in Audio Dictionary</h3>
+                    <h4>عدد المصطلحات في القاموس الصوتي</h4>
+                    <div class="number-highlight">25</div>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            The audio dictionary contains 25 key terms with pronunciation
+                        </div>
+                        <div class="arabic-side">
+                            القاموس الصوتي يحتوي على 25 مصطلحاً رئيسياً مع النطق
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <div class="number-card">
+                    <h3>Welcome Screen Duration</h3>
+                    <h4>مدة شاشة الترحيب</h4>
+                    <div class="number-highlight">4 seconds</div>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            The welcome screen is displayed for 4 seconds before showing the main content
+                        </div>
+                        <div class="arabic-side">
+                            شاشة الترحيب تعرض لمدة 4 ثوانٍ قبل عرض المحتوى الرئيسي
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <h3 style="font-size:1.8rem; margin-bottom:1.5rem;">📞 تواصل معنا - Contact Us</h3>
+            
+            <div class="contact-links">
+                <a href="https://wa.me/201121833902" target="_blank" class="contact-item">
+                    <span class="contact-icon">📱</span>
+                    <span class="contact-text">WhatsApp - واتساب</span>
+                    <span class="contact-number">01121833902</span>
+                </a>
+                
+                <a href="tel:+201012575443" class="contact-item">
+                    <span class="contact-icon">📞</span>
+                    <span class="contact-text">Call - اتصال</span>
+                    <span class="contact-number">01012575443</span>
+                </a>
+                
+                <a href="https://www.facebook.com/share/1CjgYdbne7/" target="_blank" class="contact-item">
+                    <span class="contact-icon">👤</span>
+                    <span class="contact-text">Facebook - فيسبوك</span>
+                    <span class="contact-number">تابعنا</span>
+                </a>
+            </div>
+            
+            <div class="footer-dedication">
+                <div class="dedication-icon">🤲</div>
+                <h3>صدقة جارية</h3>
+                <p>
+                    اللهم اجعل هذا العمل في ميزان حسناتي<br>
+                    وصدقة جارية لعمتي رحمة الله عليها<br>
+                    ولجميع المسلمين والمسلمات<br>
+                    الأحياء منهم والأموات<br><br>
+                    
+                    <strong>اللهم اغفر لهم وارحمهم وعافهم واعف عنهم<br>
+                    وأكرم نزلهم ووسع مدخلهم<br>
+                    واغسلهم بالماء والثلج والبرد<br>
+                    ونقهم من الخطايا كما ينقى الثوب الأبيض من الدنس<br>
+                    وأبدلهم داراً خيراً من دارهم وأهلاً خيراً من أهلهم<br>
+                    وأدخلهم الجنة وأعذهم من عذاب القبر ومن عذاب النار<br>
+                    واجعل قبورهم روضة من رياض الجنة</strong><br><br>
+                    
+                    آمين يا رب العالمين 🤲
+                </p>
+            </div>
+            
+            <div class="footer-developer">
+                <p style="font-size:1.3rem; font-weight:700; margin-top:3rem;">
+                    Developed with ❤️ by <span style="background: linear-gradient(135deg, #FFD700, #FF6B6B); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Mohamed Salah</span>
+                </p>
+                <p style="font-size:1.1rem; margin-top:0.5rem; opacity:0.9;">
+                    © 2025 - All Rights Reserved
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Welcome Screen
+        setTimeout(() => {
+            const w = document.getElementById('welcome-screen');
+            w.style.opacity = '0';
+            setTimeout(() => w.style.display = 'none', 500);
+        }, 4000);
+
+        // Header Hide on Scroll
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            let scroll = window.pageYOffset;
+            const header = document.querySelector('header');
+            if (scroll > lastScroll && scroll > 100) {
+                header.classList.add('hidden');
+            } else {
+                header.classList.remove('hidden');
+            }
+            lastScroll = scroll;
+        });
+
+        // Navigation
+        function navigateToPage(id, link) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active-page'));
+            document.getElementById(id).classList.add('active-page');
+            document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+            link.classList.add('active');
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        // Dark Mode
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('dark', isDark);
+            document.querySelector('.theme-toggle').textContent = isDark ? '☀️' : '🌙';
+        }
+
+        // Check for saved dark mode preference
+        if (localStorage.getItem('dark') === 'true') {
+            document.body.classList.add('dark-mode');
+            document.querySelector('.theme-toggle').textContent = '☀️';
+        }
+
+        // Flashcards Data
+        const flashcardsData = [
+            {
+                front: "Microbiology",
+                back: {
+                    term: "Microbiology",
+                    translation: "علم الأحياء الدقيقة",
+                    english: "- The scientific study of microorganisms<br>- Organisms too small to be seen with naked eye<br>- Includes bacteria, viruses, fungi, protozoa",
+                    arabic: "- الدراسة العلمية للكائنات الدقيقة<br>- كائنات صغيرة جداً بحيث لا يمكن رؤيتها بالعين المجردة<br>- تشمل البكتيريا والفيروسات والفطريات والطفيليات الأولية"
+                }
+            },
+            {
+                front: "Microorganisms",
+                back: {
+                    term: "Microorganisms",
+                    translation: "الكائنات الدقيقة",
+                    english: "- Organisms too small to be seen with naked eye<br>- Require magnification to be observed<br>- Exist everywhere on Earth",
+                    arabic: "- كائنات صغيرة جداً بحيث لا يمكن رؤيتها بالعين المجردة<br>- تتطلب تكبيراً لمراقبتها<br>- توجد في كل مكان على الأرض"
+                }
+            },
+            {
+                front: "Prokaryotic Cells",
+                back: {
+                    term: "Prokaryotic Cells",
+                    translation: "الخلايا بدائية النواة",
+                    english: "- No true nucleus<br>- No membrane-bound organelles<br>- Smaller (0.2-2.0 µm)<br>- 70S ribosomes<br>- Divide by binary fission",
+                    arabic: "- لا نواة حقيقية<br>- لا أعضاء محاطة بغشاء<br>- أصغر (0.2-2.0 ميكرومتر)<br>- رايبوسومات 70S<br>- تنقسم بالانقسام الثنائي"
+                }
+            },
+            {
+                front: "Eukaryotic Cells",
+                back: {
+                    term: "Eukaryotic Cells",
+                    translation: "الخلايا حقيقية النواة",
+                    english: "- Have true nucleus with nuclear membrane<br>- Have membrane-bound organelles<br>- Larger (10-100 µm)<br>- 80S ribosomes<br>- Divide by mitosis and meiosis",
+                    arabic: "- تمتلك نواة حقيقية بغشاء نووي<br>- تمتلك أعضاء محاطة بغشاء<br>- أكبر (10-100 ميكرومتر)<br>- رايبوسومات 80S<br>- تنقسم بالانقسام المتساوي والاختزالي"
+                }
+            },
+            {
+                front: "Bacteria",
+                back: {
+                    term: "Bacteria",
+                    translation: "البكتيريا",
+                    english: "- Single-celled prokaryotic organisms<br>- Found in almost every habitat on Earth<br>- Can be beneficial, neutral, or harmful",
+                    arabic: "- كائنات بدائية النواة أحادية الخلية<br>- توجد في كل موطن تقريباً على الأرض<br>- يمكن أن تكون مفيدة أو محايدة أو ضارة"
+                }
+            },
+            {
+                front: "Viruses",
+                back: {
+                    term: "Viruses",
+                    translation: "الفيروسات",
+                    english: "- Acellular infectious agents<br>- Require host cells to replicate<br>- Cause many diseases",
+                    arabic: "- عوامل معدية غير خلوية<br>- تتطلب خلايا مضيفة للتضاعف<br>- تسبب العديد من الأمراض"
+                }
+            },
+            {
+                front: "Fungi",
+                back: {
+                    term: "Fungi",
+                    translation: "الفطريات",
+                    english: "- Eukaryotic organisms<br>- Include yeasts, molds, mushrooms<br>- Play important roles in decomposition",
+                    arabic: "- كائنات حقيقية النواة<br>- تشمل الخمائر والعفن والفطر<br>- تلعب أدواراً مهمة في التحلل"
+                }
+            },
+            {
+                front: "Protozoa",
+                back: {
+                    term: "Protozoa",
+                    translation: "الطفيليات الأولية",
+                    english: "- Single-celled eukaryotic organisms<br>- Often motile<br>- Some are parasitic",
+                    arabic: "- كائنات حقيقية النواة أحادية الخلية<br>- غالباً ما تكون متحركة<br>- بعضها طفيلي"
+                }
+            },
+            {
+                front: "Peptidoglycan",
+                back: {
+                    term: "Peptidoglycan",
+                    translation: "الببتيدوجليكان",
+                    english: "- A polymer in bacterial cell walls<br>- Unique to bacteria<br>- Target of many antibiotics",
+                    arabic: "- بوليمر في جدران الخلايا البكتيرية<br>- فريد للبكتيريا<br>- هدف للعديد من المضادات الحيوية"
+                }
+            },
+            {
+                front: "Ribosomes",
+                back: {
+                    term: "Ribosomes",
+                    translation: "الرايبوسومات",
+                    english: "- Molecular machines that synthesize proteins<br>- 70S in prokaryotes<br>- 80S in eukaryotes",
+                    arabic: "- آلات جزيئية تصنع البروتينات<br>- 70S في بدائيات النواة<br>- 80S في حقيقيات النواة"
+                }
+            },
+            {
+                front: "Binary Fission",
+                back: {
+                    term: "Binary Fission",
+                    translation: "الانقسام الثنائي",
+                    english: "- Type of asexual reproduction in prokaryotes<br>- Cell divides into two identical daughter cells<br>- Simple and rapid process",
+                    arabic: "- نوع من التكاثر اللاجنسي في بدائيات النواة<br>- تنقسم الخلية إلى خليتين ابنتين متطابقتين<br>- عملية بسيطة وسريعة"
+                }
+            },
+            {
+                front: "Gram Stain",
+                back: {
+                    term: "Gram Stain",
+                    translation: "صبغة جرام",
+                    english: "- Method to differentiate bacteria<br>- Gram-positive: retain crystal violet (purple)<br>- Gram-negative: do not retain crystal violet (pink)",
+                    arabic: "- طريقة لتمييز البكتيريا<br>- إيجابية الجرام: تحتفظ بكريستال فيوليت (بنفسجي)<br>- سلبية الجرام: لا تحتفظ بكريستال فيوليت (وردي)"
+                }
+            },
+            {
+                front: "Spore-forming Bacteria",
+                back: {
+                    term: "Spore-forming Bacteria",
+                    translation: "البكتيريا المكونة للأبواغ",
+                    english: "- Can form dormant spores<br>- Survive in harsh conditions<br>- Examples: Bacillus, Clostridium",
+                    arabic: "- يمكنها تكوين أبواغ ساكنة<br>- تبقى في الظروف القاسية<br>- أمثلة: Bacillus، Clostridium"
+                }
+            },
+            {
+                front: "Morphological Classification",
+                back: {
+                    term: "Morphological Classification",
+                    translation: "التصنيف المورفولوجي",
+                    english: "- Based on shape and arrangement<br>- Cocci (spherical)<br>- Bacilli (rod-shaped)<br>- Spirilla (spiral-shaped)",
+                    arabic: "- يعتمد على الشكل والترتيب<br>- cocci (كروية)<br>- bacilli (عصوية)<br>- spirilla (حلزونية)"
+                }
+            },
+            {
+                front: "Gram-positive Bacteria",
+                back: {
+                    term: "Gram-positive Bacteria",
+                    translation: "البكتيريا إيجابية الجرام",
+                    english: "- Thick peptidoglycan layer<br>- Retain crystal violet stain<br>- Appear purple after Gram staining",
+                    arabic: "- طبقة ببتيدوجليكان سميكة<br>- تحتفظ بصبغة كريستال فيوليت<br>- تظهر بنفسجية بعد صبغة جرام"
+                }
+            },
+            {
+                front: "Gram-negative Bacteria",
+                back: {
+                    term: "Gram-negative Bacteria",
+                    translation: "البكتيريا سلبية الجرام",
+                    english: "- Thin peptidoglycan layer<br>- Do not retain crystal violet stain<br>- Appear pink after Gram staining",
+                    arabic: "- طبقة ببتيدوجليكان رقيقة<br>- لا تحتفظ بصبغة كريستال فيوليت<br>- تظهر وردية بعد صبغة جرام"
+                }
+            },
+            {
+                front: "Pathogenic Bacteria",
+                back: {
+                    term: "Pathogenic Bacteria",
+                    translation: "البكتيريا الممرضة",
+                    english: "- Cause disease in healthy individuals<br>- Have virulence factors<br>- Examples: Mycobacterium tuberculosis",
+                    arabic: "- تسبب المرض في الأفراد الأصحاء<br>- تمتلك عوامل خباثة<br>- أمثلة: المتفطرة السلية"
+                }
+            },
+            {
+                front: "Non-pathogenic Bacteria",
+                back: {
+                    term: "Non-pathogenic Bacteria",
+                    translation: "البكتيريا غير الممرضة",
+                    english: "- Do not cause disease<br>- Often beneficial<br>- Examples: Lactobacillus in yogurt",
+                    arabic: "- لا تسبب المرض<br>- غالباً ما تكون مفيدة<br>- أمثلة: العصية اللبنية في الزبادي"
+                }
+            },
+            {
+                front: "Opportunistic Pathogens",
+                back: {
+                    term: "Opportunistic Pathogens",
+                    translation: "ممرضات الفرصة",
+                    english: "- Cause disease only in immunocompromised hosts<br>- Usually harmless to healthy individuals<br>- Examples: Pseudomonas aeruginosa",
+                    arabic: "- تسبب المرض فقط في المضيفين الذين يعانون من ضعف المناعة<br>- عادة غير ضارة للأفراد الأصحاء<br>- أمثلة: الزائفة الزنجارية"
+                }
+            },
+            {
+                front: "PCR",
+                back: {
+                    term: "PCR",
+                    translation: "تفاعل البلمرة المتسلسل",
+                    english: "- Polymerase Chain Reaction<br>- Amplifies DNA sequences<br>- Used for microbial identification",
+                    arabic: "- تفاعل البلمرة المتسلسل<br>- يضخم تسلسلات الحمض النووي<br>- يستخدم لتحديد الكائنات الدقيقة"
+                }
+            },
+            {
+                front: "16S rRNA Analysis",
+                back: {
+                    term: "16S rRNA Analysis",
+                    translation: "تحليل 16S rRNA",
+                    english: "- Analyzes 16S ribosomal RNA gene<br>- Used for bacterial identification<br>- Helps determine phylogenetic relationships",
+                    arabic: "- يحلل جين 16S الرايبوسومي RNA<br>- يستخدم لتحديد البكتيريا<br>- يساعد في تحديد العلاقات النشوئية"
+                }
+            },
+            {
+                front: "Corynebacterium",
+                back: {
+                    term: "Corynebacterium",
+                    translation: "العصيات الكورينية",
+                    english: "- Gram-positive bacilli (aerobes)<br>- Club-shaped bacteria<br>- Examples: Corynebacterium diphtheriae",
+                    arabic: "- عصيات إيجابية الجرام (هوائية)<br>- بكتيريا شكلها يشبه العصا<br>- أمثلة: العصية الخناقية"
+                }
+            },
+            {
+                front: "Sterols",
+                back: {
+                    term: "Sterols",
+                    translation: "الستيرولات",
+                    english: "- Type of lipid molecule<br>- Present in plasma membrane of eukaryotic cells<br>- Example: cholesterol",
+                    arabic: "- نوع من جزيئات الدهون<br>- موجود في الغشاء البلازمي للخلايا حقيقية النواة<br>- مثال: الكوليسترول"
+                }
+            },
+            {
+                front: "Cocci",
+                back: {
+                    term: "Cocci",
+                    translation: "الكروية",
+                    english: "- Spherical-shaped bacteria<br>- Can occur in pairs (diplococci)<br>- Can occur in chains (streptococci)<br>- Can occur in clusters (staphylococci)",
+                    arabic: "- بكتيريا كروية الشكل<br>- يمكن أن تظهر في أزواج (ثنائيات الكروية)<br>- يمكن أن تظهر في سلاسل (سلسليات الكروية)<br>- يمكن أن تظهر في عناقيد (عنقوديات الكروية)"
+                }
+            },
+            {
+                front: "Bacilli",
+                back: {
+                    term: "Bacilli",
+                    translation: "العصوية",
+                    english: "- Rod-shaped bacteria<br>- Can occur in pairs (diplobacilli)<br>- Can occur in chains (streptobacilli)",
+                    arabic: "- بكتيريا عصوية الشكل<br>- يمكن أن تظهر في أزواج (ثنائيات العصوية)<br>- يمكن أن تظهر في سلاسل (سلسليات العصوية)"
+                }
+            },
+            {
+                front: "Spirilla",
+                back: {
+                    term: "Spirilla",
+                    translation: "الحلزونية",
+                    english: "- Spiral-shaped bacteria<br>- Rigid spiral shape<br>- Have flagella for movement",
+                    arabic: "- بكتيريا حلزونية الشكل<br>- شكل حلزوني صلب<br>- تمتلك أسياط للحركة"
+                }
+            },
+            {
+                front: "Cell Wall",
+                back: {
+                    term: "Cell Wall",
+                    translation: "جدار الخلية",
+                    english: "- Outer layer of bacterial cells<br>- Contains peptidoglycan<br>- Provides structural support and protection",
+                    arabic: "- الطبقة الخارجية للخلايا البكتيرية<br>- يحتوي على ببتيدوجليكان<br>- يوفر الدعم الهيكلي والحماية"
+                }
+            },
+            {
+                front: "Plasma Membrane",
+                back: {
+                    term: "Plasma Membrane",
+                    translation: "الغشاء البلازمي",
+                    english: "- Selective barrier of the cell<br>- Controls passage of substances<br>- Contains sterols in eukaryotes",
+                    arabic: "- حاجز انتقائي للخلية<br>- يتحكم في مرور المواد<br>- يحتوي على ستيرولات في حقيقيات النواة"
+                }
+            },
+            {
+                front: "Nucleus",
+                back: {
+                    term: "Nucleus",
+                    translation: "النواة",
+                    english: "- Contains genetic material<br>- Surrounded by nuclear membrane<br>- Present only in eukaryotic cells",
+                    arabic: "- يحتوي على المادة الوراثية<br>- محاط بغشاء نووي<br>- موجود فقط في الخلايا حقيقية النواة"
+                }
+            },
+            {
+                front: "Cytoplasm",
+                back: {
+                    term: "Cytoplasm",
+                    translation: "السيتوبلازم",
+                    english: "- Gel-like substance inside cell<br>- Contains organelles<br>- Site of many metabolic reactions",
+                    arabic: "- مادة هلامية داخل الخلية<br>- يحتوي على الأعضاء<br>- موقع العديد من التفاعلات الأيضية"
+                }
+            }
+        ];
+
+        // Flashcard Functions
+        let currentCardIndex = 0;
+
+        function updateFlashcard() {
+            const card = flashcardsData[currentCardIndex];
+            document.getElementById('card-front-text').textContent = card.front;
+            document.getElementById('current-card').textContent = currentCardIndex + 1;
+            document.getElementById('total-cards').textContent = flashcardsData.length;
+            
+            const backDiv = document.querySelector('.flashcard-back');
+            backDiv.innerHTML = `
+                <h2>${card.back.term}</h2>
+                <h3>(${card.back.translation})</h3>
+                <div class="dual-text-row">
+                    <div class="english-side">${card.back.english}</div>
+                    <div class="arabic-side">${card.back.arabic}</div>
+                </div>
+            `;
+        }
+
+        function flipCard() {
+            document.getElementById('flashcard').classList.toggle('flipped');
+        }
+
+        function nextCard() {
+            if (currentCardIndex < flashcardsData.length - 1) {
+                currentCardIndex++;
+                document.getElementById('flashcard').classList.remove('flipped');
+                updateFlashcard();
+            }
+        }
+
+        function prevCard() {
+            if (currentCardIndex > 0) {
+                currentCardIndex--;
+                document.getElementById('flashcard').classList.remove('flipped');
+                updateFlashcard();
+            }
+        }
+
+        function speakFlashcard() {
+            const card = flashcardsData[currentCardIndex];
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const u = new SpeechSynthesisUtterance(card.back.term);
+                u.lang = 'en-US';
+                u.rate = 0.75;
+                window.speechSynthesis.speak(u);
+            }
+        }
+
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const u = new SpeechSynthesisUtterance(text);
+                u.lang = 'en-US';
+                u.rate = 0.85;
+                window.speechSynthesis.speak(u);
+            }
+        }
+
+        // Question Bank Functions
+        function checkAnswer(element, isCorrect) {
+            const options = element.parentElement.querySelectorAll('.option');
+            const explanation = element.parentElement.nextElementSibling;
+            
+            options.forEach(opt => opt.style.pointerEvents = 'none');
+            
+            if (isCorrect) {
+                element.classList.add('correct');
+            } else {
+                element.classList.add('wrong');
+                options.forEach(opt => {
+                    if (opt !== element && !opt.classList.contains('wrong')) {
+                        opt.classList.add('correct');
+                    }
+                });
+            }
+            
+            explanation.style.display = 'block';
+        }
+
+        // Initialize flashcards
+        updateFlashcard();
+    </script>
+</body>
+</html>
